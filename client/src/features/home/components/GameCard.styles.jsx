@@ -12,8 +12,9 @@ export const StyledGameCard = styled(Card)(({ theme, isPast }) => ({
   gap: "1rem",
   cursor: "pointer",
   transition: "all 0.2s ease-in-out",
-  opacity: isPast ? 0.5 : 1,
   backgroundColor: isPast ? "rgba(0, 0, 0, 0.03)" : "transparent",
+  // Past cards are muted with a grey text color, not opacity, which dropped text and the chip below 4.5:1.
+  ...(isPast && { color: theme.palette.text.grey }),
 
   "&:hover": {
     transform: isPast ? "none" : "translateY(-2px)",
@@ -42,7 +43,8 @@ export const StyledGameTitle = styled(Typography)(({ theme }) => ({
   textTransform: "uppercase",
   letterSpacing: "0.8px",
   marginBottom: theme.spacing(1),
-  opacity: 0.8,
+  // Solid grey instead of opacity: 0.8, which put the title below 4.5:1 on past cards.
+  color: theme.palette.text.grey,
   textWrap: "nowrap",
   overflow: "hidden",
   textOverflow: "ellipsis",
@@ -119,7 +121,8 @@ export const StatusChip = styled(Chip)(({ theme, isHome }) => ({
   backgroundColor: isHome ? theme.palette.secondary.main : `#09255d`,
   height: "20px",
   "& .MuiChip-label": {
-    color: "#fff",
+    // White on kelly green is 2.49:1, so the green chip gets navy text.
+    color: isHome ? theme.palette.primary.main : "#fff",
   },
   [theme.breakpoints.up("sm")]: {
     height: "30px",
@@ -149,7 +152,7 @@ export const TeamLogoAvatar = styled(Box)(({ theme, sx }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  color: theme.palette.grey[600],
+  color: theme.palette.text.primary,
   fontWeight: "bold",
   [theme.breakpoints.up("laptop")]: {
     width: 50,
