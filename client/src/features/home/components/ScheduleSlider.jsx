@@ -86,6 +86,9 @@ const ScheduleSlider = ({ games, showNavigation = true, showScrollHint = true })
 
         <StyledSliderWrapper
           ref={sliderRef}
+          tabIndex={0}
+          role="region"
+          aria-label="Game schedule"
           onMouseDown={handleMouseDown}
           onMouseLeave={handleMouseLeave}
           onMouseUp={handleMouseUp}
