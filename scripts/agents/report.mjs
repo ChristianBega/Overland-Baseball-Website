@@ -613,6 +613,10 @@ function main() {
   for (const e of tonight.filter((x) => x.event === "switch_copy")) {
     notes.push(`kill switch copy was ${e.copy}, the real AGENTS_PAUSED was ${e.real} at ${localTime(e.ts)}; the runner fixed the copy (use agents.sh pause|resume, not github.com)`);
   }
+  // OV-224: the ticket pick needed its one retry (debug log: pick.debug in that night's log dir on the Mac).
+  for (const e of tonight.filter((x) => x.event === "pick_retry")) {
+    notes.push(`ticket pick retried at ${localTime(e.ts)}: attempt 1 ${e.attempt1} (timeout ${e.first_timeout_sec} s), attempt 2 ${e.attempt2}; Claude Code debug log in pick.debug on the Mac`);
+  }
   digest.paused = paused;
   if (paused) out.push(paused, "");
   out.push(`## Morning report — night ${night}`, "");
@@ -632,7 +636,7 @@ function main() {
     const total = runEnds.reduce((s, e) => s + (typeof e.cost_usd_total === "number" ? e.cost_usd_total : 0), 0);
     Object.assign(digest, {
       runs: { started: runStarts.length, finished: runEnds.length },
-      aborts: aborts.map((a) => ({ failure_class: a.failure_class, reason: a.reason || null })),
+      aborts: aborts.map((a) => ({ failure_class: a.failure_class, reason: a.reason || null, cause: a.cause || null })),
       idle: runEnds.filter((e) => e.outcome === "idle").map((e) => e.failure_class),
       cost: r2(total),
     });
