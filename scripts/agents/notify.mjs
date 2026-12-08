@@ -87,7 +87,10 @@ const ABORT_HINT = {
   run_deadline: "the run passed runner.runDeadlineMinutes and was stopped",
   fetch_timeout: "git fetch failed (network, or the Mac slept)",
   token_mint: "the bot token could not be minted",
-  pick_claude_failed: "the ticket pick failed: check the Claude login",
+  // OV-224: the pick is tried twice; run_abort cause= says how each attempt ended. A stall is not
+  // a login problem, so only an error on both attempts points at the login.
+  pick_claude_failed: "the ticket pick failed twice: see pick.err and pick.debug on the Mac",
+  "pick_claude_failed:timeout/timeout": "the ticket pick timed out twice (claude -p stalled): see pick.debug on the Mac",
   pick_unparsable: "the ticket pick returned an unusable result",
   preflight_tool_missing: "a tool the runner needs is not on PATH",
   preflight_config: "agents.config.json is missing a setting, or $AGENTS_HOME/machine.json is missing",
@@ -133,6 +136,9 @@ function runMessage(events, night) {
     if (prs.length) bits.push(prs.join(" "));
     if (typeof end.cost_usd_total === "number") bits.push(usd(end.cost_usd_total));
   } else bits.push("⚠️ Run", "no run_end or run_abort yet");
+  // OV-224: the pick needed its one retry.
+  const retry = evs.find((e) => e.event === "pick_retry");
+  if (retry) bits.push(`🔁 pick retried (${esc(retry.attempt1)}${retry.attempt2 === "ok" ? ", retry ok" : `, retry ${esc(retry.attempt2)}`})`);
   const machine = evs.find((e) => e.machine)?.machine;
   if (machine) bits.push(esc(machine));
   if (last?.ts && !dry) bits.push(hhmm(last.ts));
@@ -197,7 +203,7 @@ function morningMessage(d, night, reportPath) {
   if (d.status === "missed") lead = `🚨 *No run recorded*: the ${esc(env.AGENTS_AT || "01:00")} slot did not fire (Mac asleep or off?)`;
   else if (d.aborts?.length) {
     bar = BAR.aborted;
-    lead = `⚠️ *Run aborted*: ` + [...new Set(d.aborts.map((a) => a.failure_class))].map((c) => esc(ABORT_HINT[c] || c)).join("; ");
+    lead = `⚠️ *Run aborted*: ` + [...new Set(d.aborts.map((a) => ABORT_HINT[`${a.failure_class}:${a.cause}`] || ABORT_HINT[a.failure_class] || a.failure_class))].map(esc).join("; ");
   } else if (d.status === "idle") lead = `💤 *Idle*: ${esc((d.idle || []).map((c) => IDLE_WHY[c] || c).join("; ") || "nothing to build")}`;
   else if (d.status === "clean") lead = "✅ *Clean night*";
   else lead = `🔴 *Dirty night*: ${esc((d.why || []).join("; "))}`;

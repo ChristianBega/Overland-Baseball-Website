@@ -24,6 +24,7 @@
 #   AGENTS_START_WINDOW        override runner.startWindow (HH:MM-HH:MM)
 #   AGENTS_RUN_DEADLINE_SECONDS   override runner.runDeadlineMinutes (testing the deadline)
 #   AGENTS_STEP_TIMEOUT_SECONDS   override runner.stepTimeoutSeconds (testing the step timeouts)
+#   AGENTS_PICK_RETRY_PAUSE_SECONDS  pause before the one pick retry [20] (testing the retry, OV-224)
 #   AGENTS_ALLOW_BATTERY       1 = start even on battery power (macOS refuses by default: on battery
 #                              the Mac deep-sleeps mid-run and the network drops; night 2 and 3)
 #   BOT_KEY_PATH / BOT_APP_ID   passed through to bot-token.mjs
@@ -533,9 +534,64 @@ $JQL
 Then reply with ONLY a JSON array of objects with each issue's key, labels and issue type name, in the order returned, e.g. [{\"key\": \"$JIRA_KEY-1\", \"labels\": [\"size-s\"], \"type\": \"Task\"}], or [] if there are none. No prose. If the tool fails or needs authentication, reply with ONLY: ERROR: <one-line reason>"
 
 say "pick: $JQL"
-PICK_OUT=$(cd "$REPO_ROOT" && with_timeout "$STEP_SEC" pick claude -p --model "$PICK_MODEL" --max-turns 4 --output-format json \
-  --permission-prompts none --allowedTools mcp__atlassian__searchJiraIssuesUsingJql \
-  -- "$PICK_PROMPT" 2>>"$LOG_DIR/pick.err") || die pick_claude_failed "pick: claude -p failed or timed out (Claude login? see $LOG_DIR/pick.err and TIMEOUT above)"
+# OV-224: a pick that stalls or fails is tried once more before the night is given up. The stall
+# (Nov 29, Dec 1, Dec 8) is claude -p hanging at startup, before its session begins; the same
+# command by hand answers in 7-14 s. So the first attempt gets a short timeout (60 s, or STEP_SEC if
+# lower), then a pause and one retry with the full STEP_SEC. Retried: a timeout, a non-zero exit, or
+# an error reply (is_error, or "ERROR: ..."). Worst case 60 + 20 + 180 s, inside the run deadline.
+# Each attempt writes Claude Code's debug log (--debug-file) to its own pick.debug.<n> while it
+# runs; afterwards it is appended to pick.debug under a header line, so a stall can be read in the
+# morning. pick.debug stays in the night's local log dir: notify.mjs, report.mjs and diary_push read
+# only events.jsonl and report.md, never this file.
+PICK_FIRST_SEC=60
+[ "$STEP_SEC" -lt "$PICK_FIRST_SEC" ] 2>/dev/null && PICK_FIRST_SEC=$STEP_SEC
+PICK_PAUSE_SEC=${AGENTS_PICK_RETRY_PAUSE_SECONDS:-20}
+PICK_DEBUG="$LOG_DIR/pick.debug"
+# pick_attempt <n> <seconds> — one claude -p pick. Stdout: the JSON reply. Status: 0 ok, 124
+# timeout, 2 error reply, anything else the exit of claude -p.
+pick_attempt() {
+  pa_dbg="$PICK_DEBUG.$1"
+  ( umask 077; : > "$pa_dbg"; : >> "$PICK_DEBUG" )
+  printf '=== attempt %s %s run %s (timeout %s s) ===\n' "$1" "$(date +%H:%M:%S)" "$RUN_ID" "$2" >> "$LOG_DIR/pick.err"
+  pa_out=$(cd "$REPO_ROOT" && with_timeout "$2" "pick (attempt $1)" claude -p --model "$PICK_MODEL" --max-turns 4 --output-format json \
+    --permission-prompts none --allowedTools mcp__atlassian__searchJiraIssuesUsingJql --debug-file "$pa_dbg" \
+    -- "$PICK_PROMPT" 2>>"$LOG_DIR/pick.err")
+  pa_rc=$?
+  { printf '=== attempt %s run %s: exit %s at %s ===\n' "$1" "$RUN_ID" "$pa_rc" "$(date +%H:%M:%S)"; cat "$pa_dbg"; printf '\n'; } >> "$PICK_DEBUG" 2>/dev/null &&
+    rm -f "$pa_dbg"
+  printf '%s\n' "$pa_out"
+  [ "$pa_rc" -eq 0 ] || return "$pa_rc"
+  # An error reply exits 0 too; the parse below would call it unusable. Retry it here instead.
+  printf '%s' "$pa_out" | node -e '
+    let s = ""; process.stdin.on("data", d => s += d).on("end", () => {
+      let r; try { r = JSON.parse(s); } catch { process.exit(0); }
+      const text = String(r?.result ?? "").trim();
+      if (r?.is_error || /^ERROR:/.test(text)) { console.error(text.slice(0, 300) || r?.subtype || "error reply"); process.exit(2); }
+    });' 2>>"$LOG_DIR/pick.err" || return 2
+}
+pick_cause() { case $1 in 124) printf timeout ;; 2) printf error_reply ;; *) printf 'exit_%s' "$1" ;; esac; }
+PICK_OUT=$(pick_attempt 1 "$PICK_FIRST_SEC")
+PICK_RC=$?
+if [ "$PICK_RC" -ne 0 ]; then
+  PICK_CAUSE1=$(pick_cause "$PICK_RC")
+  say "pick: attempt 1 failed ($PICK_CAUSE1 after at most $PICK_FIRST_SEC s); retrying once in $PICK_PAUSE_SEC s with $STEP_SEC s (debug log: $PICK_DEBUG)"
+  sleep "$PICK_PAUSE_SEC"
+  PICK_OUT=$(pick_attempt 2 "$STEP_SEC")
+  PICK_RC=$?
+  PICK_CAUSE2=ok
+  [ "$PICK_RC" -eq 0 ] || PICK_CAUSE2=$(pick_cause "$PICK_RC")
+  emit pick_retry attempt1="$PICK_CAUSE1" attempt2="$PICK_CAUSE2" first_timeout_sec:="$PICK_FIRST_SEC" retry_timeout_sec:="$STEP_SEC"
+  if [ "$PICK_RC" -ne 0 ]; then
+    case $PICK_CAUSE1/$PICK_CAUSE2 in
+      timeout/timeout) PICK_WHY="claude -p timed out on both attempts ($PICK_FIRST_SEC s, then $STEP_SEC s): it stalled before answering (Claude Code startup or the Jira connection)" ;;
+      */timeout) PICK_WHY="claude -p failed ($PICK_CAUSE1), then the retry timed out after $STEP_SEC s" ;;
+      *) PICK_WHY="claude -p failed on both attempts ($PICK_CAUSE1, then $PICK_CAUSE2): check the Jira connection and the Claude login" ;;
+    esac
+    printf '%s\n' "$PICK_OUT" > "$LOG_DIR/pick.json"
+    die pick_claude_failed "pick: $PICK_WHY; see $LOG_DIR/pick.err and $PICK_DEBUG" cause="$PICK_CAUSE1/$PICK_CAUSE2"
+  fi
+  say "pick: attempt 2 worked"
+fi
 printf '%s\n' "$PICK_OUT" > "$LOG_DIR/pick.json"
 
 # One line per ticket: "<KEY> <label,label,...|-> <scope> <branch prefix>". A bare key (no labels)
