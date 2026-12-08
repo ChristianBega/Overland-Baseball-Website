@@ -5,7 +5,8 @@ Loaded on every turn — keep it short. It points at detail; it does not restate
 ## What this is
 
 - React 18 + **Vite 5** SPA in `client/` (not CRA). MUI v5, React Router v6, TanStack Query,
-  Firebase Auth. Strapi v4 is the CMS.
+  Firebase Auth. Strapi 5 is the CMS.
+- The CMS (overland-cms) and voice-cms are separate repos with their own `CLAUDE.md`.
 - Static hosting: the build is synced to S3 by `.github/workflows/workflow.yml`. No backend.
 - **JavaScript + PropTypes only. Never introduce TypeScript** (no `.ts`/`.tsx`, no `tsconfig`).
 

@@ -1,9 +1,9 @@
 name: QA Guard
 
-# The verify harness (incl. the KNOWN_OV61 known-bug baseline), the workflows and the agent config
-# under .claude/ define what `qa`, the reviewer and the fixer do (a new workflow could report a fake
-# `qa`; a PR's .claude/ steers the agents that run on it). Changing them needs the `baseline-change`
-# label, applied by a human.
+# The verify harness (incl. the KNOWN_OV61 known-bug baseline), the workflows, the agent config
+# under .claude/ and the root CLAUDE.md define what `qa`, the reviewer and the fixer do (a new
+# workflow could report a fake `qa`; a PR's .claude/ or CLAUDE.md steers the agents that run on it).
+# Changing them needs the `baseline-change` label, applied by a human.
 #
 # pull_request_target runs this file from the base branch, so a PR cannot edit the guard that
 # checks it. It never checks out or runs PR code. Job `qa-guard` is a required check.
@@ -36,7 +36,7 @@ jobs:
       BEFORE: ${{ github.event.before }}
       AFTER: ${{ github.event.after }}
       LABEL: baseline-change
-      GUARDED_RE: '^(\.claude/|\.github/workflows/)'
+      GUARDED_RE: '^(\.claude/|\.github/workflows/|CLAUDE\.md$)'
     steps:
       - name: Guard harness and baseline
         run: |
