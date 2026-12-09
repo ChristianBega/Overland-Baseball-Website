@@ -28,14 +28,31 @@ env:
   WAIT_MINUTES: 30
 
 jobs:
+  # OV-253: applies `needs-human` from the builder's `[needs-human] ` title marker before the review's
+  # skip check. `review` needs this job, so its `if:` is evaluated only after the label call is done.
+  # The skip check also reads `marked`, because the payload's label list below is a snapshot from
+  # trigger time and a label added with GITHUB_TOKEN starts no new run. labeler.yml runs the same
+  # workflow on `edited`, which this workflow does not listen to.
+  needs-human:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    uses: ./.github/workflows/needs-human.yml
+    permissions:
+      pull-requests: write
+
   review:
+    needs: needs-human
     # public repo: fork PRs get no secrets, so skip them
     # Master kill switch (OV-178): runs only when the repo variable AGENTS_PAUSED is exactly 'false';
     # true or missing skips it (fail closed). sh scripts/agents/agents.sh pause|resume.
-    if: github.event.pull_request.head.repo.full_name == github.repository &&
+    # needs-human: `marked` must be exactly 'false' (skipped or missing output skips the review). It is
+    # set from the title before any API call, so a failed label call still decides the skip correctly;
+    # !cancelled() keeps that failure from skipping an unmarked PR's review.
+    if: "!cancelled() &&
+        needs.needs-human.outputs.marked == 'false' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
         github.event.pull_request.draft == false &&
         !contains(github.event.pull_request.labels.*.name, 'needs-human') &&
-        vars.AGENTS_PAUSED == 'false'
+        vars.AGENTS_PAUSED == 'false'"
     # pinned: ubuntu-latest moves to Ubuntu 26 on 2026-10-19 (OV-68)
     runs-on: ubuntu-24.04
     timeout-minutes: 50   # wait (30) + review
