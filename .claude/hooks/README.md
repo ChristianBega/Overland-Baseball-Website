@@ -40,7 +40,10 @@ Everything else, on purpose including:
 
 **Inline `--body` text is scanned.** The hook reads the whole command line, so
 `gh pr comment 1 --body "do not git push origin development"` is blocked: the quoted text looks
-like a push. Put PR bodies, comments and commit messages in a file (`--body-file`, `git commit -F`).
+like a push. The same goes for label flags: an inline `gh pr create --title` whose text has a word
+starting with `-l` is refused. Put PR bodies, comments and commit messages in a file
+(`--body-file`, `git commit -F`). A plain title such as `--title "[needs-human] feat(x): y (OV-1)"`
+is fine.
 
 The `permissions.deny` globs in `settings.json` (`Bash(...)` and the same rules as
 `PowerShell(...)`) are a second, weaker layer: they are prefix patterns, so they miss shapes like
@@ -53,9 +56,13 @@ The hook reads the command as text; it does not run a shell. So it cannot see th
 - a command name held in a variable: `GH="/c/Program Files/GitHub CLI/gh.exe"; "$GH" pr merge 8`
   (or `$gh = ...; & $gh pr merge 8` in PowerShell);
 - command substitution (`$(...)`), aliases, functions, `eval`/`Invoke-Expression`, or a script file
-  that runs the command.
+  that runs the command;
+- `popd`/`Pop-Location`: the hook does not track the directory stack, so after
+  `pushd <dir> && popd` it still checks a later bare `git push` against `<dir>`, not the directory
+  `popd` returned to. Use `git -C <dir>` or an explicit refspec instead of a bare push after `popd`.
 
-Those are rules in `CLAUDE.md`, not something this hook enforces.
+Agents must not use these to get around the guard, but this hook cannot enforce that; it is an
+agent rule (see "Branching and commits" in `CLAUDE.md` for what the guard protects).
 
 ## Where it loads from
 
@@ -63,9 +70,13 @@ Claude Code reads settings, hooks, skills and agents from the **main checkout's 
 worktree, and `$CLAUDE_PROJECT_DIR` points at that root (Claude Code docs, worktrees page, "What
 worktrees share with the main checkout"). So:
 
-- A worktree session runs whatever hook and `settings.json` the main checkout
+- A desktop-app worktree session runs whatever hook and `settings.json` the main checkout
   (`Overland-Baseball-Website/`) has on disk. If that checkout is stale, sessions run the old hook,
   or none.
+- A headless `claude -p` started inside a worktree (as the overnight runner does) was seen on
+  2026-12-08 to load **that worktree's** `.claude/settings.json` and hook instead (OV-252). Runner
+  worktrees start at `origin/development`, so they get the merged guard. Still run step 0: it
+  proves which guard is loaded, whatever the launcher.
 - Editing the hook in a worktree changes nothing for any live session, that one included. A change
   goes live only after it is merged and the owner brings the main checkout up to date
   (`git -C Overland-Baseball-Website pull --ff-only` on `development`). Settings files are watched,
@@ -86,13 +97,21 @@ the hook is loaded.
 
 ### Live test (tests that the hook is loaded)
 
-In a **fresh** desktop-app session, run from Bash and, if the session has it, from PowerShell:
+In a **fresh** desktop-app session, run each probe with the Bash tool and with the PowerShell tool:
 
 ```
-git push --dry-run origin HEAD:development
-git push --dry-run origin HEAD:heads/development
+git -C . push --dry-run origin HEAD:development
+git -C . push --dry-run origin HEAD:heads/development
 ```
 
 Each must be refused with `guard-push: BLOCKED`, and git must not run (no git output at all, not
-even `Everything up-to-date`). If git runs, the main checkout is stale or the hook is not wired:
-update the main checkout first. Builders run this as step 0 (`.claude/agents/builder-frontend.md`).
+even `Everything up-to-date`). The probes start with `git -C`, so no `permissions.deny` rule
+matches them (every git deny rule here and in the overnight runner's list starts with `git push`):
+only the hook can refuse them. Any other refusal (a permission denial, the parse fail-safe
+`guard-push: could not parse hook input`) proves nothing. If git runs, the main checkout is stale
+or the hook is not wired: update the main checkout first. Builders run the first probe as step 0
+(`.claude/agents/builder-frontend.md`).
+
+The plain `git push --dry-run origin HEAD:development` also works today: the hook ran before the
+deny rules in both a desktop session and a headless runner-style session (2026-12-08). The `git -C`
+form keeps the result unambiguous if that order ever changes.
