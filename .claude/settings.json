@@ -39,6 +39,20 @@
       "Bash(gh api --method PUT*)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
+      "PowerShell(git push origin development*)",
+      "PowerShell(git push origin main*)",
+      "PowerShell(git push * development*)",
+      "PowerShell(git push * main*)",
+      "PowerShell(git checkout development)",
+      "PowerShell(git checkout main)",
+      "PowerShell(git switch development)",
+      "PowerShell(git switch main)",
+      "PowerShell(gh pr merge*)",
+      "PowerShell(gh pr review*)",
+      "PowerShell(gh api -X PUT*)",
+      "PowerShell(gh api --method PUT*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)",
       "Bash(find * -delete*)",
       "Bash(find * -exec*)",
       "Read(**/.env)",
@@ -58,11 +72,11 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-push.sh"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-push.sh\""
           }
         ]
       }
