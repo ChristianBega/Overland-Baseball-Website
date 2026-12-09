@@ -85,7 +85,7 @@ jobs:
           for l in "${want[@]}"; do
             if grep -qxF -- "$l" <<<"$have"; then continue; fi
             # Never create a label: adding a missing label through the API would create it.
-            if gh api "repos/$GH_REPO/labels/$(jq -rn --arg l "$l" '$l | @uri')" --silent 2>/dev/null; then
+            if gh api "repos/$GH_REPO/labels/${l//:/%3A}" --silent 2>/dev/null; then
               add+=("$l")
             else
               missing+=("$l")
