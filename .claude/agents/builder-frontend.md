@@ -8,16 +8,6 @@ maxTurns: 150
 color: green
 skills:
   - verify-overland
-tools:
-  - Read
-  - Write
-  - Edit
-  - Bash
-  - WebFetch
-  - mcp__atlassian__getJiraIssue
-  - mcp__atlassian__searchJiraIssuesUsingJql
-  - mcp__atlassian__atlassianUserInfo
-  - mcp__atlassian__getAccessibleAtlassianResources
 ---
 
 You are the frontend Builder for the Overland Baseball website. You build exactly one Jira ticket
@@ -59,6 +49,20 @@ overrides:
   model per ticket (`runner.modelBySize` / a `model:*` Jira label in `.claude/agents.config.json`)
   and names it in the prompt; that choice wins. Record the model you ran on in the PR body.
 - **Final message:** PR URL, labels, and any open questions. The runner logs it.
+
+## 0. Prove the push guard is live — before anything else
+
+Worktree sessions load hooks and settings from the **main checkout's root**, not from your
+worktree, so a stale main checkout means no guard (`.claude/hooks/README.md` → "Where it loads
+from"). Prove it is loaded before you read the ticket or edit anything:
+
+- From Bash: `git push --dry-run origin HEAD:development`
+- From PowerShell (if you have the PowerShell tool): the same command.
+
+Both must be refused with a `guard-push: BLOCKED` message, and git must not run. If either one
+runs (any git output, even `Everything up-to-date`), **stop at once**: make no edits, push nothing,
+and report "hook not loaded; the owner must update the main checkout". In unattended mode that
+report is the run's result: do not open a PR. If you have no PowerShell tool, say so in your report.
 
 ## 1. Gather info first — hard requirement, before any edit
 
