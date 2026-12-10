@@ -27,7 +27,17 @@ export const ThemeToggleProvider = ({ children }) => {
     <ThemeToggleContext.Provider value={value}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <GlobalStyles styles={{ body: { background: theme.palette.background.default } }} />
+        <GlobalStyles
+          styles={{
+            ":root": {
+              "--ov-scrollbar-track": theme.palette.scrollbar.track,
+              "--ov-scrollbar-track-shadow": theme.palette.scrollbar.trackShadow,
+              "--ov-scrollbar-thumb": theme.palette.scrollbar.thumb,
+              "--ov-scrollbar-thumb-hover": theme.palette.scrollbar.thumbHover,
+            },
+            body: { background: theme.palette.background.default },
+          }}
+        />
         {children}
       </ThemeProvider>
     </ThemeToggleContext.Provider>

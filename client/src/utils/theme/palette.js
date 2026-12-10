@@ -82,6 +82,13 @@ export const lightPalette = {
     control: "#f7f7f8",
     controlAlt: "#efefef",
   },
+  // Page scrollbar (applied through CSS variables in index.css).
+  scrollbar: {
+    track: "#f1f1f1",
+    trackShadow: "rgb(158, 158, 158)",
+    thumb: "#888",
+    thumbHover: "#555",
+  },
   brand: {
     navyDeep: NAVY_DEEP,
     navyAway: "#09255d",
