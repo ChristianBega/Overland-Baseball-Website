@@ -21,6 +21,22 @@
     <!-- Special Font for schedule table cell  -->
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet" />
 
+    <!-- Color mode before first paint (OV-143): same rule as ColorModeProvider, so a reload in dark mode does not flash light. -->
+    <script>
+      (function () {
+        var mode = null;
+        try { mode = window.localStorage.getItem("ov-color-mode"); } catch (e) {}
+        if (mode !== "light" && mode !== "dark") {
+          try { mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } catch (e) { mode = "light"; }
+        }
+        document.documentElement.dataset.colorMode = mode;
+        document.documentElement.style.colorScheme = mode;
+      })();
+    </script>
+    <!-- Keep in step with background.default in client/src/utils/theme/palette.js. -->
+    <style>
+      html[data-color-mode="dark"], html[data-color-mode="dark"] body { background: #0B1424; }
+    </style>
     <link rel="manifest" href="/manifest.json" />
 
     <title>Overland Baseball</title>

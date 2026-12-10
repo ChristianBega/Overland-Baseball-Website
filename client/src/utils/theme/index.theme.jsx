@@ -276,7 +276,7 @@ export const getThemeOptions = (palette) => ({
           },
         },
         containedSecondary: {
-          color: palette.text.onPrimary,
+          color: palette.text.onSecondary,
           "&:hover": {
             boxShadow: `0px 0px 10px 0px ${palette.brand.kellyGlow}`,
             backgroundColor: palette.secondary.main,
@@ -289,7 +289,7 @@ export const getThemeOptions = (palette) => ({
           // },
         },
         pillShapeActive: {
-          color: `${palette.text.onPrimary} !important`,
+          color: `${palette.text.onSecondary} !important`,
           backgroundColor: palette.secondary.main,
           border: `1px solid ${palette.secondary.main}`,
           borderRadius: "50px",
@@ -367,7 +367,7 @@ export const getThemeOptions = (palette) => ({
             background: palette.brand.hoverTint,
             boxShadow: `0px 0px 10px 0px ${palette.brand.kellyGlow}`,
             backgroundColor: palette.secondary.main,
-            color: palette.text.onPrimary,
+            color: palette.text.onSecondary,
             transition: "all .3s ease-in-out",
           },
         },
@@ -386,7 +386,7 @@ export const getThemeOptions = (palette) => ({
             background: palette.brand.hoverTint,
             boxShadow: `0px 0px 10px 0px ${palette.brand.kellyGlow}`,
             backgroundColor: palette.secondary.main,
-            color: palette.text.onPrimary,
+            color: palette.text.onSecondary,
             transition: "all .3s ease-in-out",
           },
         },
@@ -406,7 +406,7 @@ export const getThemeOptions = (palette) => ({
             background: palette.brand.hoverTint,
             boxShadow: `0px 0px 10px 0px ${palette.brand.kellyGlow}`,
             backgroundColor: palette.secondary.main,
-            color: palette.text.onPrimary,
+            color: palette.text.onSecondary,
             transition: "all .3s ease-in-out",
           },
         },
@@ -556,7 +556,7 @@ export const getThemeOptions = (palette) => ({
             "&:hover": {
               backgroundColor: palette.secondary.main,
               "& svg": {
-                color: palette.text.onPrimary,
+                color: palette.text.onSecondary,
               },
             },
             transition: "all .3s ease-in-out",

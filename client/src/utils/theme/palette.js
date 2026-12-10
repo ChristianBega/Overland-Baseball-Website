@@ -53,6 +53,8 @@ export const lightPalette = {
     // Semantic text tokens (OV-142).
     heading: NAVY,
     onPrimary: WHITE,
+    // Text on kelly-green fills (buttons, active pills).
+    onSecondary: WHITE,
     body: "#333333",
     label: "#000",
     strong: "#212529",
@@ -137,6 +139,74 @@ export const lightPalette = {
   },
 };
 
+/**
+ * Dark surfaces. The owner picks one option on the OV-143 mockup page; the others are removed before review.
+ * Every text pair is WCAG AA on its surfaces (ratios are on the mockup page).
+ */
+const DARK_SURFACES = {
+  A: { bg: "#0B1424", paper: "#14213A", subtle: "#1A2944", divider: "#2A3B5A", text: "#E6EBF2", sec: "#A7B4C6", accent: "#8FB4FF" },
+  B: { bg: "#121417", paper: "#1D2024", subtle: "#24282D", divider: "#343940", text: "#ECECEC", sec: "#B0B4BA", accent: "#9DB7E5" },
+  C: { bg: "#0E1A14", paper: "#16271E", subtle: "#1C3126", divider: "#2C4636", text: "#E4EEE7", sec: "#A6BBAD", accent: "#8FB4FF" },
+};
+
+const makeDarkPalette = (d) => ({
+  ...lightPalette,
+  mode: "dark",
+  primary: { main: d.accent, light: d.accent, dark: NAVY },
+  // MUI's dark defaults.
+  success: { main: "#66bb6a", light: "#81c784", dark: "#388e3c" },
+  warning: { main: "#ffa726", light: "#ffb74d", dark: "#f57c00" },
+  error: { main: "#f44336", light: "#e57373", dark: "#d32f2f" },
+  divider: d.divider,
+  text: {
+    ...lightPalette.text,
+    primary: d.text,
+    grey: d.sec,
+    heading: WHITE,
+    onSecondary: d.bg,
+    body: d.text,
+    label: d.text,
+    strong: d.text,
+    muted: d.sec,
+    subtle: d.sec,
+    faint: d.sec,
+    table: d.text,
+    placeholder: d.sec,
+  },
+  borders: {
+    primary: d.divider,
+    light: d.divider,
+    faint: d.divider,
+    card: d.divider,
+    section: d.divider,
+    input: d.divider,
+    row: d.divider,
+  },
+  background: {
+    light: d.subtle,
+    subtle: d.subtle,
+    default: d.bg,
+    paper: d.paper,
+    past: d.subtle,
+    stripe: d.subtle,
+    stripeAlt: d.subtle,
+    control: d.subtle,
+    controlAlt: d.subtle,
+  },
+  scrollbar: { track: d.bg, trackShadow: d.divider, thumb: d.divider, thumbHover: d.sec },
+  brand: {
+    ...lightPalette.brand,
+    navyToday: d.accent,
+    focusBlue: d.accent,
+    hoverTint: "rgba(255, 255, 255, 0.08)",
+    cardShadow: "rgba(0, 0, 0, 0.6)",
+    calendarGridBorder: d.divider,
+  },
+});
+
+export const darkPalette = makeDarkPalette(DARK_SURFACES.A);
+
 export const palettes = {
   light: lightPalette,
+  dark: darkPalette,
 };
