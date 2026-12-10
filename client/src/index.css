@@ -4,10 +4,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
 }
-body/* Scrollbar colors come from theme.palette.scrollbar via CSS variables set in ThemeToggleProvider. */
-::-webkit-scrollbar {
+body::-webkit-scrollbar {
   display: none;
 }
+/* Scrollbar colors come from theme.palette.scrollbar via CSS variables set in ThemeToggleProvider. */
 ::-webkit-scrollbar {
   height: 6px;
   width: 0.5rem;
