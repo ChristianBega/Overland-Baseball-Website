@@ -1,0 +1,165 @@
+[
+  {
+    "route": "/",
+    "httpStatus": null,
+    "loaded": false,
+    "counts": {
+      "expected": 2,
+      "known": 0,
+      "new": 0
+    },
+    "error": "Navigation timeout of 30000 ms exceeded",
+    "blockedExpected": [
+      "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lilita+One&display=swap"
+    ],
+    "blocked": [],
+    "newMessages": [],
+    "screenshot": "/out/overland-verify/evidence/2026-12-10T19-44-41-003Z/_.png"
+  },
+  {
+    "route": "/boosters",
+    "httpStatus": 200,
+    "loaded": true,
+    "counts": {
+      "expected": 5,
+      "known": 1,
+      "new": 0
+    },
+    "blockedExpected": [
+      "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lilita+One&display=swap",
+      "https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d806.0333543526149!2d-104.84414943550574!3d39.682822188705124!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sus!4v1679347895928!5m2!1sen!2sus"
+    ],
+    "blocked": [],
+    "newMessages": [],
+    "screenshot": "/out/overland-verify/evidence/2026-12-10T19-44-41-003Z/_boosters.png"
+  },
+  {
+    "route": "/events",
+    "httpStatus": 200,
+    "loaded": true,
+    "counts": {
+      "expected": 29,
+      "known": 1,
+      "new": 0
+    },
+    "blockedExpected": [
+      "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lilita+One&display=swap",
+      "https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d806.0333543526149!2d-104.84414943550574!3d39.682822188705124!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sus!4v1679347895928!5m2!1sen!2sus"
+    ],
+    "blocked": [],
+    "newMessages": [],
+    "screenshot": "/out/overland-verify/evidence/2026-12-10T19-44-41-003Z/_events.png"
+  },
+  {
+    "route": "/roster",
+    "httpStatus": 200,
+    "loaded": true,
+    "counts": {
+      "expected": 17,
+      "known": 1,
+      "new": 0
+    },
+    "blockedExpected": [
+      "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lilita+One&display=swap",
+      "https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d806.0333543526149!2d-104.84414943550574!3d39.682822188705124!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sus!4v1679347895928!5m2!1sen!2sus"
+    ],
+    "blocked": [],
+    "newMessages": [],
+    "screenshot": "/out/overland-verify/evidence/2026-12-10T19-44-41-003Z/_roster.png"
+  },
+  {
+    "route": "/alumni",
+    "httpStatus": 200,
+    "loaded": true,
+    "counts": {
+      "expected": 11,
+      "known": 1,
+      "new": 0
+    },
+    "blockedExpected": [
+      "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lilita+One&display=swap",
+      "https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d806.0333543526149!2d-104.84414943550574!3d39.682822188705124!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sus!4v1679347895928!5m2!1sen!2sus"
+    ],
+    "blocked": [],
+    "newMessages": [],
+    "screenshot": "/out/overland-verify/evidence/2026-12-10T19-44-41-003Z/_alumni.png"
+  },
+  {
+    "route": "/sponsors",
+    "httpStatus": 200,
+    "loaded": true,
+    "counts": {
+      "expected": 5,
+      "known": 1,
+      "new": 0
+    },
+    "readinessNote": "SponsorsPage has no id or main; used body plus non-empty innerText",
+    "blockedExpected": [
+      "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lilita+One&display=swap",
+      "https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d806.0333543526149!2d-104.84414943550574!3d39.682822188705124!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sus!4v1679347895928!5m2!1sen!2sus"
+    ],
+    "blocked": [],
+    "newMessages": [],
+    "screenshot": "/out/overland-verify/evidence/2026-12-10T19-44-41-003Z/_sponsors.png"
+  },
+  {
+    "route": "/authentication/sign-in",
+    "httpStatus": 200,
+    "loaded": true,
+    "counts": {
+      "expected": 5,
+      "known": 1,
+      "new": 0
+    },
+    "blockedExpected": [
+      "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lilita+One&display=swap",
+      "https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d806.0333543526149!2d-104.84414943550574!3d39.682822188705124!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sus!4v1679347895928!5m2!1sen!2sus"
+    ],
+    "blocked": [],
+    "newMessages": [],
+    "screenshot": "/out/overland-verify/evidence/2026-12-10T19-44-41-003Z/_authentication_sign-in.png"
+  },
+  {
+    "route": "/authentication/sign-up",
+    "httpStatus": 200,
+    "loaded": true,
+    "counts": {
+      "expected": 5,
+      "known": 1,
+      "new": 0
+    },
+    "blockedExpected": [
+      "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lilita+One&display=swap",
+      "https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d806.0333543526149!2d-104.84414943550574!3d39.682822188705124!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sus!4v1679347895928!5m2!1sen!2sus"
+    ],
+    "blocked": [],
+    "newMessages": [],
+    "screenshot": "/out/overland-verify/evidence/2026-12-10T19-44-41-003Z/_authentication_sign-up.png"
+  },
+  {
+    "route": "/authentication/password-reset",
+    "httpStatus": 200,
+    "loaded": true,
+    "counts": {
+      "expected": 5,
+      "known": 1,
+      "new": 0
+    },
+    "blockedExpected": [
+      "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Lilita+One&display=swap",
+      "https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d806.0333543526149!2d-104.84414943550574!3d39.682822188705124!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sus!4v1679347895928!5m2!1sen!2sus"
+    ],
+    "blocked": [],
+    "newMessages": [],
+    "screenshot": "/out/overland-verify/evidence/2026-12-10T19-44-41-003Z/_authentication_password-reset.png"
+  }
+]
