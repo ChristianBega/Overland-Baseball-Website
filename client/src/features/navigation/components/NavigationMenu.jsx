@@ -19,6 +19,7 @@ import ContactUs from "./ContactUs";
 import NavigationListItems from "./NavigationListItems";
 import Socials from "../../../features/ui/components/Socials.";
 import ButtonBlock from "../../ui/components/ButtonBlock";
+import { ColorModeToggle } from "../../theme";
 // Styled Components
 import { StyledMenuIconButton, StyledCloseIconButton, StyledMenuContentBox } from "./NavigationMenu.styles";
 // Utils
@@ -68,7 +69,8 @@ const NavigationMenu = () => {
             <MenuIcon fontSize="large" />
           </StyledMenuIconButton>
           <StyledDrawerMenu open={openMenu} anchor={"right"} onClose={handleClose}>
-            <Stack direction="column" justifyContent="space-between">
+            <Stack direction="row" justifyContent="space-between" alignItems="center">
+              <ColorModeToggle sx={{ color: "text.heading", ml: 1 }} />
               <StyledCloseIconButton variant="square" onClick={handleClose} color="primary.main" aria-label="exit menu">
                 <CloseIcon fontSize="large" />
               </StyledCloseIconButton>

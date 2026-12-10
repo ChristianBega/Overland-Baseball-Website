@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React from "react";
 
 // MUI components
 import { Box, Divider, Grid, Stack, Typography } from "@mui/material";
@@ -12,7 +12,6 @@ import LocationMap from "./LocationMap";
 // import Socials from "../../../features/ui/components/Socials.";
 import TextBlock from "../../ui/components/TextBlock";
 // Context
-import { ThemeToggleContext } from "../../../features/themeShowcase/context/ThemeToggler.context";
 
 // Assets
 import footerBg from "../../../assets/footer/footer-bg-sm.svg";
@@ -30,15 +29,13 @@ import { Link } from "react-router-dom";
 // Plain div, not MUI BottomNavigation: BottomNavigation clones its children with
 // showLabel/selected/value/onChange, which leaked to the DOM through the Grid (OV-105).
 // display/justifyContent reproduce BottomNavigation's own root layout.
-const StyledFooterContainer = styled("div", {
-  shouldForwardProp: (prop) => prop !== "currentTheme",
-})(({ theme, currentTheme }) => ({
+const StyledFooterContainer = styled("div")(({ theme }) => ({
   display: "flex",
   justifyContent: "center",
   overflow: "hidden",
   padding: theme.spacing(2),
   color: theme.palette.text.secondary,
-  background: currentTheme === "dark" ? theme.palette.secondary.main : theme.palette.gradients.primary,
+  background: theme.palette.gradients.primary,
   height: "100%",
   position: "relative",
   "&::before": {
@@ -123,12 +120,11 @@ const menuItems1 = [
 ];
 
 export default function FooterNavigation() {
-  const { currentTheme } = useContext(ThemeToggleContext);
   const theme = useTheme();
   const { isMd, isSm } = useMediaQueries();
 
   return (
-    <StyledFooterContainer currentTheme={currentTheme}>
+    <StyledFooterContainer>
       <Grid container rowSpacing={4} columnSpacing={4} sx={{ display: "flex", justifyContent: "center", zIndex: 100 }}>
         <Grid item xs={12}>
           <Stack direction={isSm ? "row" : "column"} spacing={2} alignItems="center" justifyContent="space-between">

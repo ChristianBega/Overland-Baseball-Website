@@ -5,6 +5,7 @@ import { Slide, useScrollTrigger } from "@mui/material";
 import OverlandLogo from "./Logo";
 import Account from "./Account";
 import NavigationMenu from "./NavigationMenu";
+import { ColorModeToggle } from "../../theme";
 // Custom Hooks
 import useMediaQueries from "../../../utils/helpers/useMediaQueries.utils";
 // Styles
@@ -33,6 +34,7 @@ const Navigation = (props) => {
           <StyledToolbar>
             <OverlandLogo />
             <NavigationMenu />
+            {isLg && <ColorModeToggle sx={{ color: "text.onPrimary", ml: 1 }} />}
             {isLg && <Account />}
           </StyledToolbar>
         </StyledAppBar>
