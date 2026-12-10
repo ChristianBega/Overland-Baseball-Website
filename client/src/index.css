@@ -7,7 +7,7 @@ body {
 body::-webkit-scrollbar {
   display: none;
 }
-/* Scrollbar colors come from theme.palette.scrollbar via CSS variables set in ThemeToggleProvider. */
+/* Scrollbar colors come from theme.palette.scrollbar via CSS variables set in ColorModeProvider. */
 ::-webkit-scrollbar {
   height: 6px;
   width: 0.5rem;
