@@ -94,8 +94,14 @@ const CurrentMonthDay = ({ day, month, year, events = [], onEventClick, isEventC
 
   return (
     <Box sx={dayCellStyles} onClick={isEventCalendarDown ? handleViewMoreEvents : null}>
-      <Typography variant="body2" sx={dayNumberStyles}>
+      <Typography variant="body2" sx={dayNumberStyles} aria-current={today ? "date" : undefined}>
         {day}
+        {/* "Today" is written out, so today's cell is not marked by its border color alone (OV-145). */}
+        {today && (
+          <Box component="span" sx={{ ml: 0.5, fontSize: "0.7rem", fontWeight: 600, textTransform: "uppercase" }}>
+            Today
+          </Box>
+        )}
       </Typography>
 
       <Stack direction="column" spacing={1} sx={{ overflow: "hidden", overflowY: "hidden", minHeight: { md: 55 } }}>

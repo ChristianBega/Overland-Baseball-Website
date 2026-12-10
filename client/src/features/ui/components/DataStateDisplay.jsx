@@ -91,7 +91,8 @@ const DataStateDisplay = ({
           <Typography
             variant="body1"
             sx={{
-              color: "text.secondary",
+              // text.secondary is a near-white token meant for navy surfaces; text.muted is AA on light and dark cards (OV-96).
+              color: "text.muted",
               fontWeight: 500,
             }}
           >

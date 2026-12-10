@@ -85,6 +85,25 @@ export const getEventColor = (eventType, theme) => {
       return events.other;
   }
 };
+/** Text label for each event type, shown next to the pill color so the type does not rely on color alone (OV-145). */
+export const EVENT_TYPE_LABELS = {
+  fundraiser: "Fundraiser",
+  featured: "Featured",
+  regular: "Team event",
+  player: "Player event",
+  game: "Game",
+};
+
+/**
+ * Get the readable type label for an event.
+ * @param {Object} event - Event object (`gameType`, `opponent`)
+ * @returns {string} Label from EVENT_TYPE_LABELS, or "Event"
+ */
+export const getEventTypeLabel = (event) => {
+  if (event?.opponent) return EVENT_TYPE_LABELS.game;
+  return EVENT_TYPE_LABELS[event?.gameType?.toLowerCase()] || "Event";
+};
+
 /**
  * Check if a date is in the past
  * @param {number} year - The year
