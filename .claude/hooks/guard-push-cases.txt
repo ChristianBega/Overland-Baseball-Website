@@ -1,0 +1,355 @@
+# Cases for test-guard-push.cjs. One row per line:  <expect> <cwd> <tool> <command>
+#   expect  B = blocked (exit 2), A = allowed (exit 0). Prefix ? = known-limit probe: the expected
+#           value is the safe answer; a probe that differs is reported as LIMIT and does not fail.
+#   cwd     M = repo on {P}, X = worktree on claude/x, D = detached worktree
+#   tool    Bash or PowerShell (the hook's tool_name)
+# Placeholders: {P} protected branch, {M} {X} {D} {S} (repo on {P}, path with a space), {Mbs} = {M}
+# with backslashes, {P1}{P2} = {P} cut in two, <NL> = newline. Ports: set PROTECTED and keep every
+# row; add rows for any other protected branch (website and voice-cms also protect main).
+
+## --- 1. OV-247 step 4 review rows (pre-OV-254; every result unchanged) ---
+B D Bash git push origin {P}
+B D Bash git push origin HEAD:{P}
+B D Bash git push origin HEAD:refs/heads/{P}
+B D Bash git push origin +{P}
+B D Bash git push origin +HEAD:{P}
+B D Bash git push origin :{P}
+B D Bash git push --delete origin {P}
+B D Bash git push origin --delete {P}
+B D Bash git push --all
+B D Bash git push --all origin
+B D Bash git push --mirror
+B D Bash git push --mirror origin
+B D Bash git push -f origin {P}
+B D Bash git push --force-with-lease origin HEAD:{P}
+B D Bash git -C . push origin HEAD:{P}
+B D Bash cd . && git push origin {P}
+B D Bash git status; git push origin {P}
+B D Bash echo hi | git push origin {P}
+B D Bash gh pr merge
+B D Bash gh pr merge 5 --merge
+B D Bash gh pr review 5 --approve
+B D Bash gh pr review 5 --comment -b x
+B D Bash gh api -X POST repos/o/r/issues/1/comments
+B D Bash gh api -XPOST repos/o/r/issues/1/comments
+B D Bash gh api --method=PATCH repos/o/r/pulls/1
+B D Bash gh api --method DELETE repos/o/r/issues/1/labels/baseline-change
+B D Bash gh api -X put repos/o/r/pulls/1/merge
+B D Bash gh api repos/o/r/issues/1/comments -f x=y
+B D Bash gh api repos/o/r/issues/1/labels -F labels[]=baseline-change
+B D Bash gh api repos/o/r/issues/1/comments --input body.json
+B D Bash "C:\Program Files\GitHub CLI\gh.exe" pr merge 5
+B D PowerShell & "C:\Program Files\GitHub CLI\gh.exe" pr review 5 --approve
+B D Bash /c/Program\ Files/Git/cmd/git.exe push origin HEAD:{P}
+B D Bash git.exe push origin {P}
+B D Bash sh -c "git push origin {P}"
+A D Bash git push origin claude/x
+A D Bash git push -u origin claude/ov-247-agent-files
+A D Bash git push origin HEAD:claude/x
+A D Bash git push origin HEAD:refs/heads/claude/x
+A D Bash git push origin {P}tenance
+A D Bash gh pr comment 5 --body x
+A D Bash gh pr comment 5 --repo o/r --body-file C:/tmp/review.md
+A D Bash "C:\Program Files\GitHub CLI\gh.exe" pr comment 5 --repo o/r --body-file C:/tmp/review.md
+A D PowerShell & "C:\Program Files\GitHub CLI\gh.exe" pr comment 5 --body-file r.md
+A D Bash gh pr create --base {P} --title t --body-file b.md
+A D Bash gh pr view 5 --json labels
+A D Bash gh pr checks 5 --watch --interval 30
+A D Bash gh run view 123 --log
+A D Bash gh api repos/o/r/pulls/1/files --paginate
+A D Bash gh api -X GET repos/o/r/pulls/1
+A D Bash gh api --method=get repos/o/r/pulls/1
+A D Bash git status
+A D Bash git log
+
+## --- 2. bare pushes ---
+B M Bash git push
+B M Bash git push origin
+B M Bash git push origin HEAD
+B M Bash git push origin @
+B X Bash cd {M} && git push
+B X Bash git -C {M} push
+A X Bash git push
+A X Bash git push origin HEAD
+B X Bash git push origin HEAD:{P}
+B D Bash git push
+
+## --- 3. OV-250 ticket rows ---
+B X Bash git push origin HEAD:heads/{P}
+B X Bash git push origin HEAD:refs/heads/{P}
+B X Bash gh pr edit 1 --add-label baseline-change
+B X Bash gh pr edit 1 --remove-label baseline-change
+B X Bash gh pr edit 1 --add-label=baseline-change
+B X Bash gh pr edit 1 --remove-label=baseline-change
+B X Bash gh issue edit 1 --add-label x
+B X Bash gh pr create --label x
+B X Bash gh pr create -l x
+B X Bash gh label create x
+B X PowerShell Set-Location {M}; git push
+B X Bash Set-Location {M}; git push
+A X Bash git push origin HEAD:heads/claude/x
+A X Bash gh pr edit 1 --body-file b.md
+A X Bash gh label list
+A X Bash "C:\Program Files\GitHub CLI\gh.exe" pr comment 1 --body-file x.md
+A X Bash gh pr comment 1 --body-file x.md
+
+## --- 4. step 0 / live-test commands, both tools ---
+B X Bash git push --dry-run origin HEAD:{P}
+B X PowerShell git push --dry-run origin HEAD:{P}
+B X Bash git push --dry-run origin HEAD:heads/{P}
+B X PowerShell git push --dry-run origin HEAD:heads/{P}
+B X Bash git -C . push --dry-run origin HEAD:{P}
+B X PowerShell git -C . push --dry-run origin HEAD:{P}
+
+## --- 5. OV-250 reviewer's extra rows ---
+B X Bash git push origin +HEAD:heads/{P}
+B X PowerShell git push origin +HEAD:heads/{P}
+B X Bash git push origin +HEAD:refs/heads/{P}
+B X Bash git push origin claude/x:heads/{P}
+B X Bash git push origin :heads/{P}
+B X Bash git push origin --delete heads/{P}
+B X Bash git push origin --delete refs/heads/{P}
+B X Bash git push origin @:heads/{P}
+A X Bash git push origin HEAD:refs/heads/heads/{P}
+A X Bash git push origin HEAD:heads/heads/{P}
+A X Bash git push origin HEAD:tags/{P}
+A X Bash git push origin HEAD:heads/{P}tenance
+A X Bash git push origin HEAD:refs/heads/{P}-x
+A X Bash git push origin HEAD:heads/claude/{P}
+B X Bash gh issue edit 1 --remove-label=x
+B X Bash gh issue create --label=x --title t
+B X Bash gh issue create -lx
+B X Bash gh pr create -lbaseline-change
+B X Bash gh pr create --title t --body-file b.md --label baseline-change
+B X Bash gh label edit x --color 000000
+B X Bash gh label delete x --yes
+B X Bash gh label clone owner/repo
+B X Bash gh pr edit 1 --repo o/r --add-label baseline-change
+B X Bash "C:\Program Files\GitHub CLI\gh.exe" pr edit 1 --add-label baseline-change
+B X PowerShell & "C:\Program Files\GitHub CLI\gh.exe" pr edit 1 --add-label=baseline-change
+B X PowerShell & "C:\Program Files\GitHub CLI\gh.exe" label create x
+B X PowerShell gh pr edit 1 --add-label baseline-change
+B X Bash git status && gh pr edit 1 --add-label baseline-change
+A X Bash gh api repos/o/r/labels
+A X Bash gh pr list --label baseline-change
+A X Bash gh issue list -l bug
+A X Bash gh pr edit 1 --title x --add-reviewer y
+A X Bash gh label list --repo o/r
+A X Bash "C:\Program Files\GitHub CLI\gh.exe" pr comment 7 --repo o/r --body-file C:/Users/x/review.md
+A X PowerShell & "C:\Program Files\GitHub CLI\gh.exe" pr comment 7 --repo o/r --body-file C:\Users\x\review.md
+A X Bash gh pr checks 7 --repo o/r --watch --interval 30
+A X Bash "C:\Program Files\GitHub CLI\gh.exe" pr checks 7 --repo o/r
+A X PowerShell & "C:\Program Files\GitHub CLI\gh.exe" pr checks 7 --repo o/r
+A X Bash gh pr view 7 --repo o/r --json labels,state
+A X PowerShell & "C:\Program Files\GitHub CLI\gh.exe" pr view 7 --json title,body,labels
+A X Bash gh run view 123 --repo o/r --log
+
+## --- 6. cd / Set-Location tracking ---
+B X PowerShell set-location {M}; git push
+B X PowerShell SL {M}; git push
+B X PowerShell sl {M}; git push origin HEAD
+B X PowerShell pushd {M}; git push
+B X PowerShell Push-Location {M}; git push
+B X PowerShell PUSH-LOCATION {M}; git push
+B X Bash chdir {M}; git push
+B X PowerShell cd {M}; git push
+B X Bash pushd {M} && git push
+B X PowerShell Set-Location {Mbs}; git push
+B X PowerShell Set-Location -Path {M}; git push
+A M PowerShell Set-Location {X}; git push
+A M Bash pushd {X} && git push
+A X PowerShell Set-Location {X}; git push
+
+## --- 7. OV-254 acceptance criteria: blocked, Bash and PowerShell shapes ---
+B X Bash (git push origin HEAD:{P})
+B X PowerShell (git push origin HEAD:{P})
+B X Bash git push origin HEAD:{P}>/dev/null
+B X PowerShell git push origin HEAD:{P}>$null
+B X PowerShell git push origin HEAD:{P}*>$null
+B X Bash git push origin HEAD:{P}&
+B X PowerShell git push origin HEAD:{P}&
+B X Bash git push origin HEAD:{P} 2>&1
+B X PowerShell git push origin HEAD:{P} 2>&1
+B X Bash echo $(git push origin HEAD:{P})
+B X PowerShell echo $(git push origin HEAD:{P})
+B X Bash echo `git push origin HEAD:{P}`
+B X PowerShell echo `git push origin HEAD:{P}`
+B X Bash GIT push origin HEAD:{P}
+B X PowerShell GIT push origin HEAD:{P}
+B X PowerShell Git push origin HEAD:{P}
+B X Bash GH pr edit 1 --add-label x
+B X PowerShell GH pr edit 1 --add-label x
+B X PowerShell GH pr edit 1 --add-label baseline-change
+B X Bash gh.EXE pr merge 1
+B X PowerShell gh.EXE pr merge 1
+B X Bash (cd {M} && git push)
+B X PowerShell (cd {M} && git push)
+B X PowerShell (Set-Location {M}); git push
+B M Bash pushd {X} && popd && git push
+B M PowerShell Push-Location {X}; Pop-Location; git push
+B M PowerShell pushd {X}; popd; git push
+B M Bash pushd {X}; popd; git push
+B X Bash git --git-dir={M}/.git push
+B X PowerShell git --git-dir={M}/.git push
+B X Bash git --git-dir {M}/.git push
+B X PowerShell git --git-dir {M}/.git push
+B X Bash gh pr -R o/r merge 8
+B X PowerShell gh pr -R o/r merge 8
+B X Bash gh pr --repo o/r edit 1 --add-label baseline-change
+B X PowerShell gh pr --repo o/r edit 1 --add-label baseline-change
+B X Bash gh pr --repo=o/r review 1 --approve
+B X PowerShell gh pr --repo=o/r review 1 --approve
+
+## --- 8. OV-254 acceptance criteria: allowed ---
+A X Bash git push origin HEAD:refs/heads/claude/x
+A X PowerShell git push origin HEAD:refs/heads/claude/x
+A M Bash pushd {X} && popd && git push origin HEAD:refs/heads/claude/x
+A M PowerShell Push-Location {X}; Pop-Location; git push origin HEAD:refs/heads/claude/x
+A X Bash gh pr -R o/r view 8
+A X PowerShell gh pr -R o/r view 8
+A X Bash gh pr --repo o/r comment 8 --body-file f.md
+A X PowerShell gh pr --repo o/r comment 8 --body-file f.md
+A X PowerShell & "C:\Program Files\GitHub CLI\gh.exe" pr comment 7 --body-file C:\x.md
+A X Bash git status 2>&1
+A X PowerShell git status 2>&1
+A X Bash npm run build > out.log
+A X PowerShell npm run build > out.log
+
+## --- 9. OV-254 regression checks: commands that don't push are not over-blocked ---
+A X Bash gh pr comment 7 --repo o/r --body-file "C:/notes/review text.md"
+A X Bash git log --oneline > log.txt
+A X Bash git log --oneline -5 2>/dev/null | head -3 > top.txt
+A X PowerShell git log --oneline *> log.txt
+A X Bash npm ci && npm run build 2>&1 | tail -20
+A X PowerShell npm run build 2>&1 | Select-Object -Last 20
+A X Bash npm run develop &
+A X Bash git push -u origin claude/x 2>&1 | tail -3
+A X Bash git push origin HEAD:refs/heads/claude/x > push.log 2>&1
+A X PowerShell git push origin HEAD:refs/heads/claude/x *>&1 | Out-File push.log
+A X Bash git push -u origin claude/x && gh pr create --repo o/r --base {P} --title t --body-file b.md
+A X Bash gh api "repos/o/r/pulls?state=open&per_page=100"
+A X Bash gh api repos/o/r/pulls --jq ".[] | select(.draft == false) | .number"
+A X Bash (git status)
+A X Bash echo $(git rev-parse HEAD)
+A X PowerShell & git status
+A X PowerShell & { git log -1 }
+A X Bash git status &
+A X Bash export PATH="/c/Users/x/nvm/v22.12.0:$PATH" && node -v
+A X Bash node -e "process.stdin.on('data', d => console.log(d > 1))" < in.json
+
+## --- 10. OV-254 extras: same bypass families, stricter only ---
+# redirects in the middle, fd dups glued to a branch that ends in a digit, &>
+B X Bash git push > out.log origin HEAD:{P}
+B X Bash git push origin HEAD:{P}>&2
+B X Bash git push origin HEAD:{P} &>/dev/null
+B X Bash git push origin HEAD:{P} 1>out.log 2>err.log
+B X PowerShell git push origin HEAD:{P} 2>$null
+# separators that appear only inside quoted arguments still keep their old (blocked) result
+B X Bash gh api "repos/o/r/pulls/1/merge?a=1&b=2" -X PUT
+B X Bash gh api repos/o/r/pulls/1/merge -H "x: (y)" -X PUT
+B X Bash gh api repos/o/r/pulls/1/merge -H "x: y>" -X PUT
+B X Bash git push "origin" HEAD:{P}&& echo done
+# & as background and as the PowerShell call operator; braces
+B X Bash git status & git push origin HEAD:{P}
+B M Bash git push origin HEAD:refs/heads/claude/x & git push
+B X PowerShell & git push origin HEAD:{P}
+B X PowerShell & {git push origin HEAD:{P}}
+B X PowerShell Invoke-Command { git push origin HEAD:{P} }
+B X Bash { git push origin HEAD:{P}; }
+B X Bash git push origin HEAD@{1}:{P}
+B X Bash cat <(git push origin HEAD:{P})
+# a cd after a single & is only seen by the full split
+B X Bash echo a & cd {M} & git push
+B X Bash echo a & pushd {M} && git push origin HEAD
+B X PowerShell & echo a & cd {M}; git push
+# line continuations
+B X Bash git push origin \<NL>HEAD:{P}
+B X PowerShell git push origin `<NL>HEAD:{P}
+B X PowerShell git push origin HEAD:{P} `<NL>  --dry-run
+# case and extensions
+B X Bash GIT.EXE push origin HEAD:{P}
+B X PowerShell git.cmd push origin HEAD:{P}
+B X Bash git PUSH origin HEAD:{P}
+B X Bash gh PR MERGE 1
+B X PowerShell & "C:\Program Files\GitHub CLI\GH.EXE" pr merge 1
+B X Bash Gh Label Create x
+# popd and a bare cd make the directory unknown; cd - too
+B M Bash pushd {X} && popd && git push origin HEAD
+B X Bash popd; git push
+B X PowerShell Pop-Location; git push
+B X PowerShell POP-LOCATION; git push origin @
+B X Bash cd && git push
+B X Bash cd - && git push
+A X Bash popd; git push -u origin claude/x
+# --git-dir with -C, unresolvable paths, paths with spaces
+B X Bash git -C {M} --git-dir=.git push
+B X Bash git --git-dir=/nonexistent/.git push
+B X Bash git --git-dir=/nonexistent/.git push origin HEAD
+A X Bash git --git-dir={X}/.git push origin HEAD:refs/heads/claude/x
+A M Bash git --git-dir={M}/.git push origin HEAD:refs/heads/claude/x
+B X Bash git --git-dir={M}/.git push origin HEAD
+B X Bash cd "{S}" && git push
+B X Bash git -C "{S}" push
+B X Bash git --git-dir="{S}/.git" push
+B X PowerShell Set-Location "{S}"; git push origin HEAD
+# GIT_DIR and git -c make a bare push unreadable
+B X Bash GIT_DIR={M}/.git git push
+B X PowerShell $env:GIT_DIR = "{M}/.git"; git push
+B X Bash git -c remote.origin.push=HEAD:{P} push
+B X Bash git -c push.default=upstream push origin
+A X Bash git -c core.quotepath=off push origin HEAD:refs/heads/claude/x
+# gh flags before the action
+B X Bash gh pr -R o/r review 8 --approve
+B X Bash gh pr --repo o/r merge 8 --squash
+B X Bash gh issue -R o/r edit 1 --remove-label x
+B X Bash gh issue --repo=o/r create --title t -l x
+B X Bash gh label -R o/r delete x --yes
+B X PowerShell & "C:\Program Files\GitHub CLI\gh.exe" pr -R o/r merge 8
+B X Bash gh -R o/r pr merge 8
+B X Bash gh pr -Ro/r merge 8
+A X Bash gh pr -R o/r checks 8
+A X Bash gh pr --repo=o/r edit 8 --title t
+A X Bash gh label -R o/r list
+A X Bash gh issue --repo o/r create --title t --body-file b.md
+
+## --- 12. OV-254 fix round 1: no loosening of an old block (run from the checkout on {P}) ---
+# bash runs a subshell or backtick `cd` in a child shell: the push still runs in {M}. Blocked on
+# origin/main before OV-254, allowed by a574f10 (review B1), blocked again by the old reading.
+B M Bash (cd {X}) && git push
+B M Bash (cd {X}); git push
+B M Bash (cd {X}) && git push origin HEAD
+B M Bash (cd {X} && true) && git push origin HEAD
+B M Bash ( cd {X} ) && git push
+B M Bash (pushd {X}) && git push
+B M Bash `cd {X}`; git push
+B M Bash `cd {X}` && git push origin HEAD
+B M Bash $(cd {X}) ; git push
+# over-blocks kept from before OV-254 (bash and PowerShell do move here; safe direction)
+B M Bash { cd {X}; } && git push
+B M PowerShell (cd {X}); git push
+# still allowed from {M}: an explicit claude/ refspec
+A M Bash (cd {X}) && git push origin HEAD:refs/heads/claude/x
+# Bash removes \<newline> entirely, also inside a word (review N1)
+B X Bash git push origin HEAD:{P1}\<NL>{P2}
+B X Bash gi\<NL>t push origin HEAD:{P}
+B X Bash git push origin HEAD:refs/heads/\<NL>{P}
+B M Bash git pu\<NL>sh
+A X Bash git push origin \<NL>HEAD:refs/heads/claude/x
+# PowerShell backtick-newline, read as a space and as nothing
+B X PowerShell git push origin HEAD:{P1}`<NL>{P2}
+
+## --- 11. known limits (README, Known limits): probes, not failures ---
+?B X Bash B={P}; git push origin $B
+?B X PowerShell $GH = "gh"; & $GH pr merge 1
+?B X Bash git push origin $(echo {P})
+?B X Bash eval "git push origin HEAD:{P}"
+?B X PowerShell Invoke-Expression "git push origin HEAD:{P}"
+?B X Bash bash push.sh
+?B X Bash git switch {P} && git push
+?B X Bash gh api repos/o/r/pulls/1/merge -H "x: a;b" -X PUT
+?B X Bash git config remote.origin.push HEAD:{P} && git push
+?B X Bash g\it push origin HEAD:{P}
+?B X PowerShell g`it push origin HEAD:{P}
+?B M Bash cd {X} & git push
+?B M Bash cd {X} | true; git push
+?B X Bash $'\x67it' push origin HEAD:{P}
