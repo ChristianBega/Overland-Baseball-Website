@@ -1,4 +1,4 @@
-import { Box, Typography, alpha, useTheme } from "@mui/material";
+import { Box, Typography, alpha, getContrastRatio, useTheme } from "@mui/material";
 import EventIcon from "@mui/icons-material/Event";
 import GroupsIcon from "@mui/icons-material/Groups";
 import PersonIcon from "@mui/icons-material/Person";
@@ -31,7 +31,12 @@ const TYPE_ICONS = {
 const EventPill = ({ event, onClick }) => {
   const theme = useTheme();
   const pillColor = getEventColor(event?.gameType?.toLowerCase(), theme);
-  const textColor = theme.palette.getContrastText(pillColor);
+  // Whichever of white or near-black reads better on the pill (MUI's getContrastText stops at 3:1).
+  const darkText = alpha(theme.palette.common.black, 0.87);
+  const textColor =
+    getContrastRatio(theme.palette.common.white, pillColor) >= getContrastRatio(darkText, pillColor)
+      ? theme.palette.common.white
+      : darkText;
   const typeLabel = getEventTypeLabel(event);
   const TypeIcon = TYPE_ICONS[typeLabel] || EventIcon;
   const title = event.title || `Overland vs ${event.opponent}`;
