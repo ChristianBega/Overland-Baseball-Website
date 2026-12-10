@@ -39,6 +39,11 @@ export const StyledSliderWrapper = styled(Box)(({ theme }) => ({
     cursor: "grabbing",
   },
 
+  "&:focus-visible": {
+    outline: `2px solid ${theme.palette.primary.main}`,
+    outlineOffset: "2px",
+  },
+
   // Ensure smooth scrolling on all browsers
   WebkitOverflowScrolling: "touch",
 }));

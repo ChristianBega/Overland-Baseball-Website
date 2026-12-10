@@ -18,13 +18,7 @@ const EventCardNew = ({ event, onCardClick }) => {
   const { isMd } = useMediaQueries();
   const { eventImage, startDateTime, description, location, title, id } = event;
   return (
-    <StyledEventCard
-      onClick={!isMd && ((e) => onCardClick(e, id))}
-      role="button"
-      tabIndex={0}
-      aria-pressed={false}
-      aria-label={`Sign Up for ${title} on ${formatDateTimeForCalendar(startDateTime)} at ${location}`}
-    >
+    <StyledEventCard onClick={!isMd && ((e) => onCardClick(e, id))}>
       <StyledEventCardImageContainer>
         <StyledEventCardImage
           component="img"
@@ -43,16 +37,14 @@ const EventCardNew = ({ event, onCardClick }) => {
             <Typography variant="h3" component="h3">
               {title}
             </Typography>
-            {isMd && (
-              <Button
-                variant="circle"
-                color="secondary"
-                aria-label={`Sign Up for ${title} on ${formatDateTimeForCalendar(startDateTime)} at ${location}`}
-                onClick={(e) => onCardClick(e, id)}
-              >
-                <ArrowOutward sx={{ fontSize: "18px" }} />
-              </Button>
-            )}
+            <Button
+              variant="circle"
+              color="secondary"
+              aria-label={`Sign Up for ${title} on ${formatDateTimeForCalendar(startDateTime)} at ${location}`}
+              onClick={(e) => onCardClick(e, id)}
+            >
+              <ArrowOutward sx={{ fontSize: "18px" }} />
+            </Button>
           </StyledEventCardHeader>
           <TextTruncate text={description} variant="body2" component="p" maxChars={isMd ? 200 : 175} sx={{ mb: 2 }} />
 
