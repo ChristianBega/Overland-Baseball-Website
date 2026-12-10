@@ -43,12 +43,13 @@ export const StyledStackedCard = styled(Box)(({ theme }) => ({
 }));
 
 // Badge in the middle column, retry control in the right one, so the two can never overlap.
-export const StyledTopRow = styled(Box)({
+export const StyledTopRow = styled(Box)(({ theme }) => ({
   alignSelf: "stretch",
   display: "grid",
   gridTemplateColumns: "1fr auto 1fr",
+  columnGap: theme.spacing(1),
   alignItems: "start",
-});
+}));
 
 export const StyledBadgeSlot = styled(Box)({
   gridColumn: 2,
@@ -62,7 +63,8 @@ export const StyledRetryButton = styled(ButtonBase)(({ theme }) => ({
   gridRow: 1,
   justifySelf: "end",
   minHeight: 44,
-  minWidth: 44,
+  // Not a pixel value: the grid column must never shrink below the pill, or it slides over the badge.
+  minWidth: "max-content",
   marginTop: -16,
   marginRight: -10,
   borderRadius: 999,
