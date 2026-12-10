@@ -99,6 +99,12 @@ export const lightPalette = {
     focusBlue: "#1976d2",
     hoverTint: "rgba(151, 152, 152, 0.08)",
     cardShadow: "#626262ab",
+    glassBorder: "#9194952b",
+    glassBg: "#f9fafa1c",
+    navItemFaded: "#f1f1f18e",
+    navItemFadedHover: "#9b9b9bb7",
+    footerDivider: "#ffffff8f",
+    calendarGridBorder: "#f0f0f0ba",
   },
   events: {
     fundraiser: KELLY,
@@ -115,6 +121,12 @@ export const lightPalette = {
     primaryToTop: `linear-gradient(to top, ${NAVY_DEEP} 0%, rgba(9, 31, 64, 1) 100%)`,
     eventsCardMain: "radial-gradient(circle, #d9d9d953 0%, #393744 75%, #1A1827 89%, #110F1F 94%, #040112 100%)",
     eventsCardSecondary: "radial-gradient(circle, #d9d9d932 0%, #393744 75%, #1A1827 89%, #110F1F 94%, #040112 100%)",
+    navItemActive: "linear-gradient(180deg, #5f5f5f1b 20%, #b3b3b311 40%)",
+    footerGlow: "linear-gradient(to top, #008a454b, #02318e65, #091F40)",
+    photoFade: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(36, 36, 36, 0.25) 100%)",
+    signUpKelly: "linear-gradient(-2deg, #4cbb17 0%, #317711 100%)",
+    modalBackdrop: "linear-gradient(135deg, rgba(76, 175, 80, 0.45) 30%, rgba(33, 150, 243, 0.55) 90%)",
+    heroOverlay: "linear-gradient(135deg, rgba(9, 31, 64, 0.6) 0%, rgba(9, 31, 64, 0.6) 50%, rgba(9, 31, 64, 0.6) 100%)",
   },
 };
 
