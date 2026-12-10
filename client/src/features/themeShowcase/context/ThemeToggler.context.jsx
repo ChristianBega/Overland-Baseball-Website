@@ -1,14 +1,16 @@
-import React, { createContext, useState } from "react";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
-import { darkTheme } from "../../../utils/theme/dark.theme";
-import { defaultTheme } from "../../../utils/theme/index.theme";
 import { CssBaseline, GlobalStyles } from "@mui/material";
-import { merge } from "lodash";
+import { ThemeProvider } from "@mui/material/styles";
+import PropTypes from "prop-types";
+import React, { createContext, useMemo, useState } from "react";
+// Utils
+import createAppTheme from "../../../utils/theme/createAppTheme";
+
 export const ThemeToggleContext = createContext({
   currentTheme: "light",
   toggleTheme: () => {},
 });
 
+/** Provides the app theme. Mounted once, in `index.jsx`. Dark mode arrives in OV-143. */
 export const ThemeToggleProvider = ({ children }) => {
   const [currentTheme, setCurrentTheme] = useState("light");
 
@@ -16,37 +18,22 @@ export const ThemeToggleProvider = ({ children }) => {
     setCurrentTheme(themeName);
   };
 
-  const themeMap = {
-    dark: darkTheme,
-    // colorblind: colorBlindTheme,
-    default: defaultTheme,
-    // default2: mainTheme,
-  };
+  const value = useMemo(() => ({ currentTheme, toggleTheme }), [currentTheme]);
 
-  const value = {
-    currentTheme,
-    toggleTheme,
-  };
-
-  // 1. the muiContainer component from the default theme is being overridden by the dark theme.... the dark theme doesn't contain the standard muiContainer component styles because nothing changed and ideally i would like the default theme style to apply....
-  const theme = createTheme(merge({}, defaultTheme, themeMap[currentTheme]));
-  const globalStyles = (
-    <GlobalStyles
-      styles={{
-        body: {
-          background: theme.palette.background.default,
-        },
-      }}
-    />
-  );
+  // Only the light theme exists until OV-143, so every mode builds it.
+  const theme = useMemo(() => createAppTheme("light"), []);
 
   return (
     <ThemeToggleContext.Provider value={value}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        {globalStyles}
+        <GlobalStyles styles={{ body: { background: theme.palette.background.default } }} />
         {children}
       </ThemeProvider>
     </ThemeToggleContext.Provider>
   );
+};
+
+ThemeToggleProvider.propTypes = {
+  children: PropTypes.node,
 };
