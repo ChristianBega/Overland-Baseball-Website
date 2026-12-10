@@ -1,3 +1,5 @@
+// React
+import { useEffect, useState } from "react";
 // MUI components
 import { Box, CircularProgress, Typography } from "@mui/material";
 import RefreshIcon from "@mui/icons-material/Refresh";
@@ -7,6 +9,9 @@ import PropTypes from "prop-types";
 import TextBlock from "./TextBlock";
 import NoDataDisplay from "./NoDataDisplay";
 import Notice from "./Notice";
+
+// Shortest time the retry arrow spins, so a request that fails at once still reads as a retry.
+const MIN_RETRY_MS = 800;
 
 /**
  * DataStateDisplay - Handles all data fetching states (loading, error, empty, success)
@@ -46,8 +51,30 @@ const DataStateDisplay = ({
   children,
   sx = {},
 }) => {
+  // A refetch turns `isLoading` on and clears the error, which would swap the error card for the
+  // spinner. During a retry started from the card, keep the card up with the error it had.
+  // `retry` is null, or { error, isHeld } where `isHeld` covers the minimum spin time.
+  const [retry, setRetry] = useState(null);
+  const isRetrying = retry !== null && (isLoading || (isError && retry.isHeld));
+
+  useEffect(() => {
+    if (!retry?.isHeld) return undefined;
+    const timer = setTimeout(() => setRetry((current) => current && { ...current, isHeld: false }), MIN_RETRY_MS);
+    return () => clearTimeout(timer);
+  }, [retry?.isHeld]);
+
+  useEffect(() => {
+    if (retry && !isRetrying) setRetry(null);
+  }, [retry, isRetrying]);
+
+  const handleRetry = () => {
+    if (isRetrying) return;
+    setRetry({ error, isHeld: true });
+    onRetry();
+  };
+
   // Loading State
-  if (isLoading) {
+  if (isLoading && !isRetrying) {
     return (
       <Box
         sx={{
@@ -76,8 +103,9 @@ const DataStateDisplay = ({
   }
 
   // Error State
-  if (isError) {
-    const details = typeof error === "string" ? error : error?.message;
+  if (isError || isRetrying) {
+    const shownError = isRetrying ? retry.error : error;
+    const details = typeof shownError === "string" ? shownError : shownError?.message;
     return (
       <Notice
         variant="error"
@@ -85,7 +113,7 @@ const DataStateDisplay = ({
         icon={errorIcon}
         title={errorTitle}
         message={errorMessage}
-        action={onRetry ? { label: "Try again", onClick: onRetry, startIcon: <RefreshIcon /> } : undefined}
+        action={onRetry ? { label: "Retry", onClick: handleRetry, startIcon: <RefreshIcon />, busy: isRetrying } : undefined}
         details={details || undefined}
         sx={sx}
       />

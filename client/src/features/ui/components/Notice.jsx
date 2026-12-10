@@ -2,16 +2,37 @@
 import { useId, useState } from "react";
 import PropTypes from "prop-types";
 // MUI components
-import { Box, Button, Collapse, Divider, Typography } from "@mui/material";
-import { alpha } from "@mui/material/styles";
+import { Collapse } from "@mui/material";
 // Icons
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+// Styles
+import {
+  StyledStackedWrapper,
+  StyledStackedCard,
+  StyledTopRow,
+  StyledBadgeSlot,
+  StyledRetryButton,
+  StyledRetryPill,
+  StyledRetryIcon,
+  StyledInlineCard,
+  StyledInlineRow,
+  StyledInlineContent,
+  StyledInlineText,
+  StyledInlineAction,
+  StyledBadge,
+  StyledTitle,
+  StyledMessage,
+  StyledDetails,
+  StyledDetailsDivider,
+  StyledDetailsToggle,
+  StyledDetailsIcon,
+  StyledDetailsText,
+} from "./Notice.styles";
 
 const VARIANTS = {
-  error: { role: "alert", color: "error.main", paletteKey: "error", tint: 0.1, DefaultIcon: ErrorOutlineIcon },
-  info: { role: "status", color: "primary.main", paletteKey: "primary", tint: 0.08, DefaultIcon: InfoOutlinedIcon },
+  error: { role: "alert", DefaultIcon: ErrorOutlineIcon },
+  info: { role: "status", DefaultIcon: InfoOutlinedIcon },
 };
 
 /**
@@ -27,7 +48,7 @@ const VARIANTS = {
  *   layout="stacked"
  *   title="We couldn't load the schedule"
  *   message="Check your connection, then try again."
- *   action={{ label: "Try again", onClick: refetch, startIcon: <Refresh /> }}
+ *   action={{ label: "Retry", onClick: refetch, startIcon: <Refresh />, busy: isRetrying }}
  *   details={error.message}
  * />
  *
@@ -41,189 +62,109 @@ const Notice = ({ variant = "error", layout = "stacked", icon, title, message, a
   const config = VARIANTS[variant] || VARIANTS.error;
   const { DefaultIcon } = config;
   const isStacked = layout === "stacked";
-  const badgeSize = isStacked ? 56 : 48;
 
   const badge = (
-    <Box
-      aria-hidden="true"
-      sx={{
-        flexShrink: 0,
-        width: badgeSize,
-        height: badgeSize,
-        borderRadius: "50%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: config.color,
-        bgcolor: (theme) => alpha(theme.palette[config.paletteKey].main, config.tint),
-        "& svg": { fontSize: isStacked ? 26 : 24 },
-      }}
-    >
+    <StyledBadge aria-hidden="true" tone={variant} isStacked={isStacked}>
       {icon || <DefaultIcon />}
-    </Box>
+    </StyledBadge>
   );
 
   const heading = (
-    <Typography
-      component={isStacked ? "h3" : "p"}
-      sx={{
-        m: 0,
-        fontFamily: "inherit",
-        fontSize: isStacked ? "1.35rem" : "1.05rem",
-        lineHeight: 1.3,
-        fontWeight: 700,
-        letterSpacing: 0,
-        color: "primary.main",
-        textWrap: "balance",
-      }}
-    >
+    <StyledTitle component={isStacked ? "h3" : "p"} isStacked={isStacked}>
       {title}
-    </Typography>
+    </StyledTitle>
   );
 
   const body = message ? (
-    <Typography variant="body1" component="p" sx={{ m: 0, color: "text.grey", lineHeight: 1.5 }}>
+    <StyledMessage variant="body1" component="p">
       {message}
-    </Typography>
+    </StyledMessage>
   ) : null;
 
-  const button = action?.label ? (
-    <Button
-      variant="contained"
-      color="secondary"
-      disableElevation
-      onClick={action.onClick}
-      href={action.href}
-      startIcon={action.startIcon}
-      sx={{
-        flexShrink: 0,
-        minHeight: isStacked ? 48 : 44,
-        px: 3,
-        borderRadius: "12px",
-        bgcolor: "secondary.dark",
-        color: "common.white",
-        textTransform: "none",
-        fontSize: "1rem",
-        "&:hover, &:focus-visible": { bgcolor: "secondary.dark" },
-        width: isStacked ? { xs: "100%", sm: "auto" } : { xs: "100%", xs2: "auto" },
-      }}
-    >
-      {action.label}
-    </Button>
-  ) : null;
+  // Stacked: a small pill in the card's top-right corner. While `busy`, its icon spins and clicks
+  // are ignored. It stays focusable, so keyboard users don't lose their place.
+  const cornerAction =
+    isStacked && action?.label ? (
+      <StyledRetryButton
+        disableRipple
+        onClick={action.busy ? undefined : action.onClick}
+        href={action.href}
+        aria-busy={action.busy || undefined}
+        aria-disabled={action.busy || undefined}
+      >
+        <StyledRetryPill>
+          {action.startIcon && (
+            <StyledRetryIcon aria-hidden="true" isSpinning={action.busy}>
+              {action.startIcon}
+            </StyledRetryIcon>
+          )}
+          {action.label}
+        </StyledRetryPill>
+      </StyledRetryButton>
+    ) : null;
+
+  const inlineAction =
+    !isStacked && action?.label ? (
+      <StyledInlineAction
+        variant="contained"
+        color="secondary"
+        disableElevation
+        onClick={action.onClick}
+        href={action.href}
+        startIcon={action.startIcon}
+      >
+        {action.label}
+      </StyledInlineAction>
+    ) : null;
 
   const detailsControl = details ? (
-    <Box sx={{ width: "100%" }}>
-      <Divider sx={{ mb: 1 }} />
-      <Button
+    <StyledDetails>
+      <StyledDetailsDivider />
+      <StyledDetailsToggle
         variant="text"
         onClick={() => setDetailsOpen((open) => !open)}
         aria-expanded={detailsOpen}
         aria-controls={detailsId}
-        endIcon={
-          <ExpandMoreIcon
-            sx={{
-              transition: "transform .2s ease-in-out",
-              transform: detailsOpen ? "rotate(180deg)" : "rotate(0deg)",
-            }}
-          />
-        }
-        sx={{
-          minHeight: 44,
-          px: 1.5,
-          borderRadius: "8px",
-          color: "text.grey",
-          fontSize: "0.875rem",
-          whiteSpace: "nowrap",
-          textTransform: "none",
-          fontWeight: 500,
-          letterSpacing: 0,
-          "&:hover": { bgcolor: "action.hover" },
-        }}
+        endIcon={<StyledDetailsIcon isOpen={detailsOpen} />}
       >
         Technical details
-      </Button>
+      </StyledDetailsToggle>
       <Collapse in={detailsOpen} id={detailsId}>
-        <Box
-          component="pre"
-          sx={{
-            m: 0,
-            mt: 1,
-            p: 1.5,
-            borderRadius: 2,
-            bgcolor: "background.light",
-            color: "text.primary",
-            fontFamily: "monospace",
-            fontSize: "0.8125rem",
-            whiteSpace: "pre-wrap",
-            wordBreak: "break-word",
-            textAlign: "left",
-          }}
-        >
-          {details}
-        </Box>
+        <StyledDetailsText>{details}</StyledDetailsText>
       </Collapse>
-    </Box>
+    </StyledDetails>
   ) : null;
 
   if (isStacked) {
     return (
-      <Box sx={{ display: "flex", justifyContent: "center", py: { xs: 4, md: 6 }, px: 2, ...sx }}>
-        <Box
-          role={config.role}
-          sx={{
-            width: "100%",
-            maxWidth: 440,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            textAlign: "center",
-            gap: "14px",
-            p: { xs: "22px", sm: "32px" },
-            bgcolor: "background.paper",
-            border: 1,
-            borderColor: "divider",
-            borderRadius: "22px",
-          }}
-        >
-          {badge}
+      <StyledStackedWrapper sx={sx}>
+        <StyledStackedCard role={config.role}>
+          <StyledTopRow>
+            <StyledBadgeSlot>{badge}</StyledBadgeSlot>
+            {cornerAction}
+          </StyledTopRow>
           {heading}
           {body}
-          {button}
           {detailsControl}
-        </Box>
-      </Box>
+        </StyledStackedCard>
+      </StyledStackedWrapper>
     );
   }
 
   return (
-    <Box
-      role={config.role}
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: 1.5,
-        py: 2,
-        px: 2.5,
-        bgcolor: "background.paper",
-        border: 1,
-        borderColor: "divider",
-        borderRadius: "18px",
-        ...sx,
-      }}
-    >
-      <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 2, rowGap: 1.5 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2, flex: "1 1 0", minWidth: 0 }}>
+    <StyledInlineCard role={config.role} sx={sx}>
+      <StyledInlineRow>
+        <StyledInlineContent>
           {badge}
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.25, minWidth: 0 }}>
+          <StyledInlineText>
             {heading}
             {body}
-          </Box>
-        </Box>
-        {button}
-      </Box>
+          </StyledInlineText>
+        </StyledInlineContent>
+        {inlineAction}
+      </StyledInlineRow>
       {detailsControl}
-    </Box>
+    </StyledInlineCard>
   );
 };
 
@@ -237,12 +178,14 @@ Notice.propTypes = {
   title: PropTypes.string.isRequired,
   // One friendly line. Never a raw error; put that in `details`.
   message: PropTypes.string,
-  // One button: { label, onClick } or { label, href }. `startIcon` is optional.
+  // One action: { label, onClick } or { label, href }. `startIcon` is optional. Stacked shows it as
+  // a corner pill, inline as a button. `busy` (stacked only) spins the icon and ignores clicks.
   action: PropTypes.shape({
     label: PropTypes.string.isRequired,
     onClick: PropTypes.func,
     href: PropTypes.string,
     startIcon: PropTypes.node,
+    busy: PropTypes.bool,
   }),
   // Raw error text, shown behind a collapsed "Technical details" control. Hidden when empty.
   details: PropTypes.string,
