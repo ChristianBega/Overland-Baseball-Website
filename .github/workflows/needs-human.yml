@@ -42,24 +42,39 @@ jobs:
       TITLE: ${{ github.event.pull_request.title }}
       OLD_TITLE: ${{ github.event.changes.title.from }}   # set only on an `edited` event that changed the title
     steps:
-      # From the title alone, with no API call. It cannot fail, so `marked` is always set, even when the
-      # label call below fails.
+      # Reads the LIVE title, not the event's (OV-253 fix round 1, N1). A Claude Review run that waited in
+      # its queue carries the title from its own, older event. If the owner removed the marker meanwhile,
+      # the event title would add the label back, and nothing would remove it again. If the live read
+      # fails, it falls back to the event title (a marked event still skips the review) and warns.
+      # This step cannot fail, so `marked` is always set, and the review skip and the label agree.
       - id: marker
         name: Read the title marker
         run: |
           marked=false; was=false
-          case "$TITLE" in '[needs-human] '*) marked=true ;; esac
+          live=$(gh api "repos/$GH_REPO/pulls/$PR" --jq .title 2>/dev/null) || live=""
+          if [ -n "$live" ]; then
+            title=$live; src=live
+          else
+            title=$TITLE; src=event
+            echo "::warning::Could not read the live title of PR #$PR; using the event's title instead."
+          fi
+          case "$title" in '[needs-human] '*) marked=true ;; esac
           case "$OLD_TITLE" in '[needs-human] '*) was=true ;; esac
-          echo "Event: $ACTION. Title marked: $marked. Marked before this edit: $was."
+          echo "Event: $ACTION. Title marked: $marked ($src title). Marked before this edit: $was."
           echo "marked=$marked" >> "$GITHUB_OUTPUT"
           echo "was=$was" >> "$GITHUB_OUTPUT"
 
+      # continue-on-error (N2): a failed label call still shows its ::error:: annotation, but the job
+      # succeeds. Otherwise `fix` in claude-review.yml would be skipped silently, because its implicit
+      # success() looks at every job up the `needs:` chain, including this one.
       - name: Sync the label
+        continue-on-error: true
         env:
           MARKED: ${{ steps.marker.outputs.marked }}
           WAS: ${{ steps.marker.outputs.was }}
         run: |
           set -euo pipefail
+          trap 'echo "::error::Syncing the $LABEL label on PR #$PR failed (line $LINENO). The review skip still follows the title (marked=$MARKED)."' ERR
           has=$(gh api "repos/$GH_REPO/issues/$PR/labels" --jq "any(.[]; .name == \"$LABEL\")")
           if [ "$MARKED" = true ]; then
             if [ "$has" = true ]; then

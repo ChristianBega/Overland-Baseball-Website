@@ -45,8 +45,9 @@ jobs:
     # Master kill switch (OV-178): runs only when the repo variable AGENTS_PAUSED is exactly 'false';
     # true or missing skips it (fail closed). sh scripts/agents/agents.sh pause|resume.
     # needs-human: `marked` must be exactly 'false' (skipped or missing output skips the review). It is
-    # set from the title before any API call, so a failed label call still decides the skip correctly;
-    # !cancelled() keeps that failure from skipping an unmarked PR's review.
+    # set from the live title in a step that cannot fail. The label step is continue-on-error, so a
+    # failed label call leaves the job green and `fix` is not skipped by its implicit success().
+    # !cancelled() is a second guard.
     if: "!cancelled() &&
         needs.needs-human.outputs.marked == 'false' &&
         github.event.pull_request.head.repo.full_name == github.repository &&
