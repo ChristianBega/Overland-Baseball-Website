@@ -55,6 +55,10 @@ Fetch Strapi data with `useStrapiCollection` (`hooks/useStrapiCollection.jsx`, b
 
 ### Styling
 
+Component styles go in a sibling `Name.styles.jsx` as `styled()` components (copy
+`features/ui/components/Notice.styles.jsx`). Use `sx` only for small one-off layout tweaks, such as a
+margin on one instance.
+
 Added lines use theme tokens (`theme.palette.*`), never hex or named colors. Shared table styling
 lives only in `features/ui/components/DataTable.jsx`; domain table styling stays in the feature
 folder. A `styled()` component that takes a custom prop declares `shouldForwardProp` (copy
