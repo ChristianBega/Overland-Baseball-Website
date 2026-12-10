@@ -140,14 +140,10 @@ export const lightPalette = {
 };
 
 /**
- * Dark surfaces. The owner picks one option on the OV-143 mockup page; the others are removed before review.
- * Every text pair is WCAG AA on its surfaces (ratios are on the mockup page).
+ * Dark surfaces: "Night navy", the option the owner picked on the OV-143 mockup page.
+ * Every text pair is WCAG AA on its surfaces. If bg changes, update the pre-paint style in client/index.html.
  */
-const DARK_SURFACES = {
-  A: { bg: "#0B1424", paper: "#14213A", subtle: "#1A2944", divider: "#2A3B5A", text: "#E6EBF2", sec: "#A7B4C6", accent: "#8FB4FF" },
-  B: { bg: "#121417", paper: "#1D2024", subtle: "#24282D", divider: "#343940", text: "#ECECEC", sec: "#B0B4BA", accent: "#9DB7E5" },
-  C: { bg: "#0E1A14", paper: "#16271E", subtle: "#1C3126", divider: "#2C4636", text: "#E4EEE7", sec: "#A6BBAD", accent: "#8FB4FF" },
-};
+const NIGHT_NAVY = { bg: "#0B1424", paper: "#14213A", subtle: "#1A2944", divider: "#2A3B5A", text: "#E6EBF2", sec: "#A7B4C6", accent: "#8FB4FF" };
 
 const makeDarkPalette = (d) => ({
   ...lightPalette,
@@ -204,7 +200,7 @@ const makeDarkPalette = (d) => ({
   },
 });
 
-export const darkPalette = makeDarkPalette(DARK_SURFACES.A);
+export const darkPalette = makeDarkPalette(NIGHT_NAVY);
 
 export const palettes = {
   light: lightPalette,
