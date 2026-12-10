@@ -6,8 +6,8 @@ import TextBlock from "./TextBlock";
 
 const SectionHeader = ({ title, subtitle, color, cta, titleProps, ...rest }) => {
   const theme = useTheme();
-  // Kelly green on white fails WCAG AA text contrast (2.49:1), so in the light theme the green becomes a bar and the text turns navy.
-  const useGreenBar = theme.palette.mode !== "dark" && color === theme.palette.secondary.main;
+  // Kelly green on white fails WCAG AA text contrast (2.49:1), so in the light theme green subtitles render in navy.
+  const useNavySubtitle = theme.palette.mode !== "dark" && color === theme.palette.secondary.main;
 
   return (
     <Stack direction="row" justifyContent="space-between" alignItems="center" {...rest}>
@@ -17,14 +17,13 @@ const SectionHeader = ({ title, subtitle, color, cta, titleProps, ...rest }) => 
             textTransform: "uppercase",
             fontSize: "14px",
             fontWeight: "600",
-            color: useGreenBar ? theme.palette.primary.main : color,
+            color: useNavySubtitle ? theme.palette.primary.main : color,
             letterSpacing: "0.05em",
-            ...(useGreenBar && { borderLeft: `5px solid ${color}`, paddingLeft: "8px" }),
           }}
         >
           {subtitle}
         </span>
-        <Typography typography={titleProps?.variant || "h2"} component={titleProps?.component || "h2"} sx={useGreenBar ? { paddingLeft: "13px" } : undefined}>
+        <Typography typography={titleProps?.variant || "h2"} component={titleProps?.component || "h2"}>
           {title}
         </Typography>
       </TextBlock>
