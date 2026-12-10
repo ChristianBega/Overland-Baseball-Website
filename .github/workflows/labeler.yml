@@ -1,0 +1,103 @@
+name: PR Labeler
+
+# OV-253. Claude sessions never change labels (OV-252 push guard), so this workflow applies them:
+# - `needs-human` from the builder's `[needs-human] ` title marker (needs-human.yml, shared with
+#   claude-review.yml, which runs it before its own skip check);
+# - area labels from the changed paths (AREA_RULES);
+# - type labels from the Conventional Commits prefix of the title (TYPE_RULES).
+#
+# `pull_request`, never `pull_request_target`: the owner's Actions policy allows that trigger only for
+# qa-guard.yml. Builder PRs come from branches in this repo, so the workflow token can write labels.
+# Fork PRs get a read-only token, so they are skipped.
+#
+# It never checks out or runs PR code: it reads the event payload and the PR's file list via the API.
+# It only adds labels. It never removes area or type labels and never creates a label: a mapped label
+# missing from the repo is skipped with a warning, for the owner to create.
+#
+# No concurrency group: every run is short and idempotent, and a cancelled `edited` run would drop a
+# marker removal.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  needs-human:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    uses: ./.github/workflows/needs-human.yml
+    permissions:
+      pull-requests: write
+
+  area-type:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write    # add labels to the PR and read its files
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      TITLE: ${{ github.event.pull_request.title }}   # via env only, never inlined into the script
+      # "<label> <extended regex>", one rule per line. Every rule that matches any changed path
+      # (or a renamed file's old path) applies. A PR that matches no rule gets no area label.
+      AREA_RULES: |
+        area:frontend ^client/
+        area:home ^client/src/features/home/
+        area:events ^client/src/features/events/
+        area:roster ^client/src/features/roster/
+        area:auth ^client/src/features/(auth|guards)/
+        area:ui ^client/src/features/ui/
+        area:tooling ^(\.claude/|\.github/|scripts/|docs/|CLAUDE\.md$)
+      # "<title type> <label>": the type before `(scope):` or `:`, after any [needs-human] marker.
+      TYPE_RULES: |
+        feat feature
+        fix bug
+        chore chore
+        refactor refactor
+        docs documentation
+        test test
+    steps:
+      - name: Add area and type labels
+        run: |
+          set -euo pipefail
+          want=()
+
+          files=$(gh api "repos/$GH_REPO/pulls/$PR/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)')
+          while read -r label re; do
+            [ -n "${label:-}" ] || continue
+            if grep -qE -- "$re" <<<"$files"; then want+=("$label"); fi
+          done <<<"$AREA_RULES"
+
+          type=$(sed -nE 's/^(\[needs-human\] +)?([a-z]+)(\([^)]*\))?!?: .*/\2/p' <<<"$TITLE")
+          if [ -n "$type" ]; then
+            while read -r t label; do
+              if [ "${t:-}" = "$type" ]; then want+=("$label"); fi
+            done <<<"$TYPE_RULES"
+          fi
+          echo "Title type: ${type:-none}. Labels wanted: ${want[*]:-none}."
+          [ "${#want[@]}" -gt 0 ] || exit 0
+
+          have=$(gh api "repos/$GH_REPO/issues/$PR/labels" --jq '.[].name')
+          add=(); missing=()
+          for l in "${want[@]}"; do
+            if grep -qxF -- "$l" <<<"$have"; then continue; fi
+            # Never create a label: adding a missing label through the API would create it.
+            if gh api "repos/$GH_REPO/labels/${l//:/%3A}" --silent 2>/dev/null; then
+              add+=("$l")
+            else
+              missing+=("$l")
+            fi
+          done
+
+          if [ "${#add[@]}" -gt 0 ]; then
+            jq -n '{labels: $ARGS.positional}' --args "${add[@]}" | gh api -X POST "repos/$GH_REPO/issues/$PR/labels" --input - --silent
+            echo "Added: ${add[*]}"
+          else
+            echo "Nothing to add."
+          fi
+          for l in "${missing[@]}"; do
+            echo "::warning::Label '$l' does not exist in this repo, so it was skipped. The owner creates it; this workflow never creates labels."
+          done

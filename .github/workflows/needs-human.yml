@@ -1,0 +1,100 @@
+name: Needs-human label
+
+# OV-253. Keeps the `needs-human` label in step with the builder's title marker: a PR title that
+# starts with `[needs-human] ` (builder-frontend.md) gets the label. When an `edited` event removes
+# the marker, the label is removed too. The label is never removed on any other event, so a
+# `needs-human` added by the auto-fix job or by the owner stays.
+#
+# Reusable only. Two callers:
+# - claude-review.yml runs it as its first job. The review job `needs:` it, so the label is on the PR
+#   before the review's skip check is evaluated, and the skip check also reads `marked`. The event
+#   payload's label list is a snapshot from trigger time, and a label added with GITHUB_TOKEN starts
+#   no new workflow run.
+# - labeler.yml runs it on every PR event, including `edited`, which claude-review.yml does not
+#   listen to. Adding a label is idempotent, so the two callers never conflict.
+#
+# It reads only the event payload and the GitHub API. It never checks out or runs PR code.
+
+on:
+  workflow_call:
+    outputs:
+      marked:
+        description: "'true' if the PR title starts with the [needs-human] marker, else 'false'"
+        value: ${{ jobs.sync.outputs.marked }}
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write    # add or remove a label on the PR (PR labels need this, not issues: write)
+    outputs:
+      marked: ${{ steps.marker.outputs.marked }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      ACTION: ${{ github.event.action }}
+      LABEL: needs-human
+      # Titles go through env, never straight into the script, so a title cannot inject shell.
+      TITLE: ${{ github.event.pull_request.title }}
+      OLD_TITLE: ${{ github.event.changes.title.from }}   # set only on an `edited` event that changed the title
+    steps:
+      # Reads the LIVE title, not the event's (OV-253 fix round 1, N1). A Claude Review run that waited in
+      # its queue carries the title from its own, older event. If the owner removed the marker meanwhile,
+      # the event title would add the label back, and nothing would remove it again. If the live read
+      # fails, it falls back to the event title (a marked event still skips the review) and warns.
+      # This step cannot fail, so `marked` is always set, and the review skip and the label agree.
+      - id: marker
+        name: Read the title marker
+        run: |
+          marked=false; was=false
+          live=$(gh api "repos/$GH_REPO/pulls/$PR" --jq .title 2>/dev/null) || live=""
+          if [ -n "$live" ]; then
+            title=$live; src=live
+          else
+            title=$TITLE; src=event
+            echo "::warning::Could not read the live title of PR #$PR; using the event's title instead."
+          fi
+          case "$title" in '[needs-human] '*) marked=true ;; esac
+          case "$OLD_TITLE" in '[needs-human] '*) was=true ;; esac
+          echo "Event: $ACTION. Title marked: $marked ($src title). Marked before this edit: $was."
+          echo "marked=$marked" >> "$GITHUB_OUTPUT"
+          echo "was=$was" >> "$GITHUB_OUTPUT"
+
+      # continue-on-error (N2): a failed label call still shows its ::error:: annotation, but the job
+      # succeeds. Otherwise `fix` in claude-review.yml would be skipped silently, because its implicit
+      # success() looks at every job up the `needs:` chain, including this one.
+      - name: Sync the label
+        continue-on-error: true
+        env:
+          MARKED: ${{ steps.marker.outputs.marked }}
+          WAS: ${{ steps.marker.outputs.was }}
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::Syncing the $LABEL label on PR #$PR failed (line $LINENO). The review skip still follows the title (marked=$MARKED)."' ERR
+          has=$(gh api "repos/$GH_REPO/issues/$PR/labels" --jq "any(.[]; .name == \"$LABEL\")")
+          if [ "$MARKED" = true ]; then
+            if [ "$has" = true ]; then
+              echo "'$LABEL' is already on PR #$PR."
+              exit 0
+            fi
+            # Never create the label: adding a missing label through the API would create it.
+            if ! gh api "repos/$GH_REPO/labels/$LABEL" --silent; then
+              echo "::error::Label '$LABEL' does not exist in this repo. The owner creates it; this workflow never creates labels."
+              exit 1
+            fi
+            jq -n --arg l "$LABEL" '{labels: [$l]}' | gh api -X POST "repos/$GH_REPO/issues/$PR/labels" --input - --silent
+            echo "Added '$LABEL' to PR #$PR (title has the [needs-human] marker)."
+          elif [ "$ACTION" = edited ] && [ "$WAS" = true ]; then
+            if [ "$has" = true ]; then
+              gh api -X DELETE "repos/$GH_REPO/issues/$PR/labels/$LABEL" --silent
+              echo "Removed '$LABEL' from PR #$PR (the edit took the [needs-human] marker off the title)."
+            else
+              echo "Marker removed; '$LABEL' was not on PR #$PR."
+            fi
+          else
+            echo "No marker and no marker removal: '$LABEL' left as it is (present: $has)."
+          fi
