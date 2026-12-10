@@ -37,7 +37,7 @@ const Hero = () => {
           Blazers
         </StyledHeroTypography>
         {/* TODO: remove inline css to styled component */}
-        <Typography component="p" variant="p" sx={{ maxWidth: { xs: "600px", lg: "950px" }, paddingInline: { xs: ".5rem", md: "0" }, color: "#fff" }}>
+        <Typography component="p" variant="p" sx={{ maxWidth: { xs: "600px", lg: "950px" }, paddingInline: { xs: ".5rem", md: "0" }, color: "text.onPrimary" }}>
           Welcome to the official site of the Overland Trailblazers Baseball Team! Find game schedules, events, news, and ways to support our players.
           Start exploring below!
         </Typography>
