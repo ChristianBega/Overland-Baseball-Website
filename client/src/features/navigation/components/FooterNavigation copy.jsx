@@ -132,7 +132,7 @@ export default function FooterNavigation() {
         <Grid item xs={12}>
           <Stack direction={isSm ? "row" : "column"} spacing={2} alignItems="center" justifyContent="space-between">
             <Link to="/" aria-label="Overland Baseball home">
-              <Box component="img" sx={{ height: "85px", width: "135px" }} src={logo}></Box>
+              <Box component="img" sx={{ height: "85px", width: "135px" }} src={logo} alt=""></Box>
             </Link>
             <Box sx={{ border: theme.palette.accent.accentOne, padding: ".5rem 1rem", backgroundColor: "rgba(255, 255, 255, 0.1)" }}>
               <Typography component="span" variant="p" color="text.secondary" sx={{ fontStyle: "italic", textTransform: "uppercase" }}>
