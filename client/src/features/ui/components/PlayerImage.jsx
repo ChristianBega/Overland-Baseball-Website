@@ -1,9 +1,9 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { Box, CardMedia } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, alpha } from "@mui/material/styles";
 
-const StyledImageContainer = styled(Box)({
+const StyledImageContainer = styled(Box)(({ theme }) => ({
   position: "relative",
   "&:before": {
     content: '""',
@@ -12,10 +12,10 @@ const StyledImageContainer = styled(Box)({
     left: 0,
     right: 0,
     bottom: 0,
-    background: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(36, 36, 36, 0.25) 100%)",
+    background: theme.palette.gradients.photoFade,
     borderRadius: "12px",
   },
-});
+}));
 
 const StyledPlayerImage = styled(CardMedia)(({ theme, height = "250px", isPlaceholder }) => ({
   width: "100%",
@@ -23,7 +23,7 @@ const StyledPlayerImage = styled(CardMedia)(({ theme, height = "250px", isPlaceh
   objectFit: "cover",
   backgroundPosition: "center",
   borderRadius: isPlaceholder ? "20px" : "12px",
-  boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.15)",
+  boxShadow: `0px 2px 8px ${alpha(theme.palette.common.black, 0.15)}`,
   [theme.breakpoints.up("lg")]: {
     height: height === "250px" ? "225px" : height,
   },

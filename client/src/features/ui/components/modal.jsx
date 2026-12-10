@@ -7,7 +7,7 @@ const StyledModalContainer = styled(Box)(({ theme, modalType, isCmsForm }) => ({
   left: "50%",
   borderRadius: "8px",
   transform: "translate(-50%, -50%)",
-  backgroundColor: "#fff",
+  backgroundColor: theme.palette.common.white,
   boxShadow: 24,
   padding: "1rem",
   maxHeight: "90%",
@@ -21,8 +21,7 @@ const StyledModalContainer = styled(Box)(({ theme, modalType, isCmsForm }) => ({
 
 const StyledModal = styled(Modal)(({ theme }) => ({
   "& .MuiBackdrop-root": {
-    // background: "linear-gradient(153deg, rgba(9,31,64,0.6487119437939111) 51%, rgba(0,154,78,0.6510538641686183) 98%)",
-    background: "linear-gradient(135deg, rgba(76, 175, 80, 0.45) 30%, rgba(33, 150, 243, 0.55) 90%)",
+    background: theme.palette.gradients.modalBackdrop,
     opacity: 0.8,
     backdropFilter: "blur(4px)",
   },
