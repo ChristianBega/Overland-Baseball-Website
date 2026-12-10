@@ -1,5 +1,6 @@
 // MUI Components
 import { Card, CardContent, Typography, CardMedia, Box } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import React from "react";
 import PropTypes from "prop-types";
 // Components
@@ -19,7 +20,7 @@ const StaffCard = ({ title, name, image = PlaceHolderImage, socialIcons, coachEm
       sx={{
         p: 2,
         borderRadius: 2,
-        boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)",
+        boxShadow: (theme) => `0px 4px 12px ${alpha(theme.palette.common.black, 0.1)}`,
         textAlign: "center",
         minHeight: isTablet ? 300 : 260,
         display: "flex",
@@ -39,7 +40,7 @@ const StaffCard = ({ title, name, image = PlaceHolderImage, socialIcons, coachEm
               left: 0,
               right: 0,
               bottom: 0,
-              background: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(36, 36, 36, 0.25) 100%)",
+              background: (theme) => theme.palette.gradients.photoFade,
               borderRadius: "20px",
             },
           }}
@@ -54,7 +55,7 @@ const StaffCard = ({ title, name, image = PlaceHolderImage, socialIcons, coachEm
               objectFit: "cover",
               backgroundPosition: "center",
               borderRadius: "20px",
-              boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.15)",
+              boxShadow: (theme) => `0px 2px 8px ${alpha(theme.palette.common.black, 0.15)}`,
             }}
           />
           {socialIcons ||
