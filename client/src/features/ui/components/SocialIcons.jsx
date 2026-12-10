@@ -8,10 +8,10 @@ import PropTypes from "prop-types";
 import useMediaQueries from "../../../utils/helpers/useMediaQueries.utils";
 
 const defaultIcons = [
-  { name: "facebook", icon: Facebook, link: "#" },
-  { name: "instagram", icon: Instagram, link: "#" },
-  { name: "twitter", icon: Twitter, link: "#" },
-  { name: "email", icon: Email, link: "#" },
+  { name: "facebook", label: "Facebook", icon: Facebook, link: "#" },
+  { name: "instagram", label: "Instagram", icon: Instagram, link: "#" },
+  { name: "twitter", label: "Twitter", icon: Twitter, link: "#" },
+  { name: "email", label: "Email", icon: Email, link: "#" },
 ];
 
 const SocialIcons = ({ icons = defaultIcons, spacing = 2, size = "medium", color = "secondary.main", ...rest }) => {
@@ -23,7 +23,7 @@ const SocialIcons = ({ icons = defaultIcons, spacing = 2, size = "medium", color
       {icons.map((social, index) => {
         const IconComponent = social.icon;
         return (
-          <IconButton variant={rest.variant && rest.variant} key={social.name || index} href={social.link} size={size} sx={{ p: 1 }}>
+          <IconButton variant={rest.variant && rest.variant} key={social.name || index} href={social.link} size={size} sx={{ p: 1 }} aria-label={social.label || social.name}>
             <IconComponent
               sx={{
                 color: color.includes(".") ? theme.palette[color.split(".")[0]][color.split(".")[1]] : color,
@@ -37,9 +37,11 @@ const SocialIcons = ({ icons = defaultIcons, spacing = 2, size = "medium", color
 };
 
 SocialIcons.propTypes = {
+  // `label` (falling back to `name`) becomes each link's accessible name.
   icons: PropTypes.arrayOf(
     PropTypes.shape({
       name: PropTypes.string,
+      label: PropTypes.string,
       icon: PropTypes.elementType.isRequired,
       link: PropTypes.string,
     })
