@@ -3,7 +3,9 @@ import { Container } from "@mui/material";
 import { UserContext } from "../../../features/auth/context/UserContext";
 import AdminQuickTasksView from "../components/AdminQuickTasksView";
 import { Navigation } from "../../navigation";
+import useDocumentTitle from "../../../hooks/useDocumentTitle";
 const AdminDashboardPage = () => {
+  useDocumentTitle("Dashboard | Overland Baseball");
   const { currentUserProfile } = useContext(UserContext);
 
   return (

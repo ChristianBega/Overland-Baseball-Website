@@ -3,7 +3,9 @@ import React from "react";
 import { motion } from "framer-motion";
 import { containerVariants } from "../../../utils/animations/transitions";
 import { Navigation } from "../../navigation";
+import useDocumentTitle from "../../../hooks/useDocumentTitle";
 export default function DocumentsPage() {
+  useDocumentTitle("Documents | Overland Baseball");
   // const { data, isLoading, error } = useRealtimeData("documents");
   const theme = useTheme();
 

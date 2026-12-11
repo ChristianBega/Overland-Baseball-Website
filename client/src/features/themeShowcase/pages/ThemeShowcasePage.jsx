@@ -30,6 +30,7 @@ import FormatListNumberedIcon from "@mui/icons-material/FormatListNumbered";
 import ThemeToggler from "../../navigation/components/ThemeToggler";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import useDocumentTitle from "../../../hooks/useDocumentTitle";
 // Icons
 //  TODO: Add enable breakpoints - change border colors + tag in top right corner showing each breakpoint
 // TODO: Add more components to the components section - start with buttons, inputs, then identify what we use on the site and what we should have by default (or we would like to style by default all others we  will just have mui defaults)
@@ -276,6 +277,7 @@ const inputConfigs = [
   },
 ];
 const ThemeShowcase = () => {
+  useDocumentTitle("Theme Showcase | Overland Baseball");
   const theme = useTheme();
   const [showPasswords, setShowPasswords] = useState(inputConfigs.map(({ inputs }) => inputs.map(() => false)));
 
