@@ -57,7 +57,14 @@ const GameCard = ({ data }) => {
       <Stack direction="row" alignItems="center" justifyContent="space-evenly" flex={1}>
         {/* Overland Team */}
         <StyledTeamStack>
-          <TeamLogo component="img" src={overlandLogo} alt="Overland team logo" sx={{ mb: 1 }} />
+          <TeamLogo
+            component="img"
+            src={overlandLogo}
+            alt="Overland team logo"
+            loading="lazy"
+            decoding="async"
+            sx={{ mb: 1 }}
+          />
           <StyledTeamName variant="body2" component="span">
             Overland
           </StyledTeamName>
@@ -82,7 +89,14 @@ const GameCard = ({ data }) => {
         {/* Opponent Team */}
         <StyledTeamStack>
           {opponentIcon?.url ? (
-            <TeamLogo component="img" src={opponentIcon.url} alt={`${opponent} team logo`} sx={{ mb: 1 }} />
+            <TeamLogo
+              component="img"
+              src={opponentIcon.url}
+              alt={`${opponent} team logo`}
+              loading="lazy"
+              decoding="async"
+              sx={{ mb: 1 }}
+            />
           ) : (
             <TeamLogoAvatar sx={{ mb: 1 }}>{opponent.charAt(0)}</TeamLogoAvatar>
           )}
