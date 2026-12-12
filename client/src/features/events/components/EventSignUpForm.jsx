@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
-import { Button, Box, Typography, Stack, Grid, TextField, Alert } from "@mui/material";
+import { Button, Box, Typography, Stack, Grid, TextField, Alert, alpha } from "@mui/material";
 import formConfig from "../data/eventSignUp.config.json";
 import { FormStatusIndicator, TextTruncate } from "../../../features/ui";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
@@ -108,9 +108,9 @@ const EventSignUpForm = ({ data, currentSeason, closeModal }) => {
           width: 42,
           height: 42,
           borderRadius: "12px",
-          backgroundColor: "rgba(255,255,255,0.1)",
+          backgroundColor: alpha(theme.palette.common.white, 0.1),
           backdropFilter: "blur(4px)",
-          border: "1px solid rgba(255,255,255,0.1)",
+          border: `1px solid ${alpha(theme.palette.common.white, 0.1)}`,
           flexShrink: 0,
         }}
       >
@@ -156,14 +156,12 @@ const EventSignUpForm = ({ data, currentSeason, closeModal }) => {
         spacing={2}
         sx={{
           mb: 3,
-          // background: "linear-gradient(168deg, #4cbb17 0%, #2b6411 100%)",
-          background: "linear-gradient(-2deg, #4cbb17 0%, #317711 100%)",
+          background: theme.palette.gradients.signUpKelly,
 
-          // background: "linear-gradient(135deg, #091f40 0%, #1a3a6a 100%)",
-          color: "white",
+          color: theme.palette.common.white,
           p: { xs: 2, sm: 3 },
           borderRadius: 1,
-          boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
+          boxShadow: `0 4px 8px ${alpha(theme.palette.common.black, 0.2)}`,
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
@@ -171,7 +169,7 @@ const EventSignUpForm = ({ data, currentSeason, closeModal }) => {
             variant="h5"
             component="h2"
             sx={{
-              color: "white",
+              color: theme.palette.common.white,
               fontWeight: 600,
               fontSize: { xs: "1.25rem", sm: "1.5rem" },
               mb: 0,
@@ -187,7 +185,7 @@ const EventSignUpForm = ({ data, currentSeason, closeModal }) => {
             gridTemplateColumns: { xs: "1fr", formHeader: "1fr 1fr", sm: "1fr 1fr 1fr" },
             gap: 1,
             "& > div": {
-              borderRight: { xs: "none", sm: "1px solid rgba(255,255,255,0.15)" },
+              borderRight: { xs: "none", sm: `1px solid ${alpha(theme.palette.common.white, 0.15)}` },
               "&:last-child": {
                 borderRight: "none",
               },

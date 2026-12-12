@@ -1,7 +1,8 @@
-import React, { useContext } from "react";
+import React from "react";
 
 // MUI components
 import { Box, Divider, Grid, Stack, Typography } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 
 // Components
 import logo from "../../../assets/overlandLogo_3.webp";
@@ -11,7 +12,6 @@ import LocationMap from "./LocationMap";
 // import Socials from "../../../features/ui/components/Socials.";
 import TextBlock from "../../ui/components/TextBlock";
 // Context
-import { ThemeToggleContext } from "../../../features/themeShowcase/context/ThemeToggler.context";
 
 // Assets
 import footerBg from "../../../assets/footer/footer-bg-sm.svg";
@@ -29,15 +29,13 @@ import { Link } from "react-router-dom";
 // Plain div, not MUI BottomNavigation: BottomNavigation clones its children with
 // showLabel/selected/value/onChange, which leaked to the DOM through the Grid (OV-105).
 // display/justifyContent reproduce BottomNavigation's own root layout.
-const StyledFooterContainer = styled("div", {
-  shouldForwardProp: (prop) => prop !== "currentTheme",
-})(({ theme, currentTheme }) => ({
+const StyledFooterContainer = styled("div")(({ theme }) => ({
   display: "flex",
   justifyContent: "center",
   overflow: "hidden",
   padding: theme.spacing(2),
   color: theme.palette.text.secondary,
-  background: currentTheme === "dark" ? theme.palette.secondary.main : "radial-gradient(circle, #082463 0%, rgba(9,31,64,1) 100%)",
+  background: theme.palette.gradients.primary,
   height: "100%",
   position: "relative",
   "&::before": {
@@ -77,8 +75,8 @@ const StyledFooterContainer = styled("div", {
     bottom: 0,
     width: "100%",
     height: "100%",
-    backgroundColor: "rgba(0, 0, 0, 0.25)",
-    backgroundImage: `linear-gradient(to top, #008a454b, #02318e65, ${theme.palette.primary.main})`,
+    backgroundColor: alpha(theme.palette.common.black, 0.25),
+    backgroundImage: theme.palette.gradients.footerGlow,
     filter: "blur(10px)",
     zIndex: 1,
   },
@@ -122,19 +120,18 @@ const menuItems1 = [
 ];
 
 export default function FooterNavigation() {
-  const { currentTheme } = useContext(ThemeToggleContext);
   const theme = useTheme();
   const { isMd, isSm } = useMediaQueries();
 
   return (
-    <StyledFooterContainer currentTheme={currentTheme}>
+    <StyledFooterContainer>
       <Grid container rowSpacing={4} columnSpacing={4} sx={{ display: "flex", justifyContent: "center", zIndex: 100 }}>
         <Grid item xs={12}>
           <Stack direction={isSm ? "row" : "column"} spacing={2} alignItems="center" justifyContent="space-between">
             <Link to="/" aria-label="Overland Baseball home">
               <Box component="img" sx={{ height: "85px", width: "135px" }} src={logo}></Box>
             </Link>
-            <Box sx={{ border: theme.palette.accent.accentOne, padding: ".5rem 1rem", backgroundColor: "rgba(255, 255, 255, 0.1)" }}>
+            <Box sx={{ border: theme.palette.accent.accentOne, padding: ".5rem 1rem", backgroundColor: alpha(theme.palette.common.white, 0.1) }}>
               <Typography component="span" variant="p" color="text.secondary" sx={{ fontStyle: "italic", textTransform: "uppercase" }}>
                 Home Of The Blazers <span aria-hidden="true">•</span> Est. 1978
               </Typography>
@@ -166,7 +163,7 @@ export default function FooterNavigation() {
           <LocationMap />
         </Grid>
         <Grid item xs={12}>
-          <Divider sx={{ margin: "2rem 0", borderColor: "#ffffff8f" }} />
+          <Divider sx={{ margin: "2rem 0", borderColor: "brand.footerDivider" }} />
           <TextBlock sx={{ textAlign: "center" }}>
             <Typography component="p" variant="p" color="text.secondary">
               © 2023 Overland Baseball, All Rights Reserved

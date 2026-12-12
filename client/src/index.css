@@ -7,25 +7,26 @@ body {
 body::-webkit-scrollbar {
   display: none;
 }
+/* Scrollbar colors come from theme.palette.scrollbar via CSS variables set in ColorModeProvider. */
 ::-webkit-scrollbar {
   height: 6px;
   width: 0.5rem;
-  background: #f1f1f1;
+  background: var(--ov-scrollbar-track);
 }
 /* Track */
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  box-shadow: inset 0 0 5px rgb(158, 158, 158);
+  background: var(--ov-scrollbar-track);
+  box-shadow: inset 0 0 5px var(--ov-scrollbar-track-shadow);
   border-radius: 10px;
 }
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: var(--ov-scrollbar-thumb);
   border-radius: 3px;
 }
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--ov-scrollbar-thumb-hover);
 }
 
 /* fonts */

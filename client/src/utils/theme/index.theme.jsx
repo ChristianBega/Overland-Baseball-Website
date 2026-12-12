@@ -1,51 +1,11 @@
-export const defaultTheme = {
-  palette: {
-    primary: {
-      main: "#091F40",
-      light: "#283F76",
-      dark: "#010B1F",
-    },
-    secondary: {
-      main: "#4CBB17",
-      // main: "#009A4E",
-      light: "#21c067",
-      dark: "#007f3b",
-      hover: "#4FD810",
-    },
-    accent: {
-      accentOne: "rgba(9,31,64,.8)",
-      accentTwo: "rgba(0,154,78,.5)",
-      accentThree: "#003584",
-    },
-    text: {
-      primary: "#1d1d1d",
-      secondary: "#ffffffa8",
+import { alpha } from "@mui/material/styles";
 
-      secondary2: "hsl(0, 0%, 100%)",
-      secondary4: "hsl(0, 0%, 90%)",
-      secondary5: "hsl(0, 0%, 80%)",
-      secondary3: "hsl(0, 0%, 70%)",
-
-      // disabled: "hsl(0, 0%, 50%)",
-      grey: "#666666",
-    },
-    borders: {
-      primary: "#c3c1c1a0",
-    },
-
-    background: {
-      light: "#F8F9FA",
-      default: "#ffffff",
-      paper: "#ffffff",
-    },
-    gradients: {
-      primary: "radial-gradient(circle, #082463 0%, rgba(9, 31, 64, 1) 100%)",
-      primaryShortToLeft: "linear-gradient(to left, #082463 2%, rgba(9, 31, 64, 1) 50%)",
-      primaryToRight: "linear-gradient(to right, #082463 70%, rgba(9, 31, 64, 1) 100%)",
-      primaryToLeft: "linear-gradient(to left, #082463 0%, rgba(9, 31, 64, 1) 100%)",
-      primaryToTop: "linear-gradient(to top, #082463 0%, rgba(9, 31, 64, 1) 100%)",
-    },
-  },
+/**
+ * Theme options for one mode. All colors come from `palette` (see `palette.js`); build the theme with
+ * `createAppTheme(mode)`, never by calling this directly.
+ */
+export const getThemeOptions = (palette) => ({
+  palette,
   breakpoints: {
     values: {
       xs: 0,
@@ -88,7 +48,7 @@ export const defaultTheme = {
       fontWeight: "600",
       fontFamily: "Anuphan, serif",
       letterSpacing: ".175rem",
-      color: "#091F40",
+      color: palette.text.heading,
       fontSize: "1.875rem", // 30px (mobile)
       lineHeight: "1.3", // Better line height ratio
       marginBottom: "1.375rem",
@@ -119,7 +79,7 @@ export const defaultTheme = {
     //   },
     // },
     h3: {
-      color: "#091F40",
+      color: palette.text.heading,
       fontWeight: "600",
       fontFamily: "Anuphan, serif",
       fontSize: "1.25rem", // 20px (mobile)
@@ -197,7 +157,7 @@ export const defaultTheme = {
       },
     },
     p: {
-      color: "#333333",
+      color: palette.text.body,
       fontWeight: "300",
       fontFamily: "Work Sans",
       fontSize: "16px",
@@ -264,7 +224,6 @@ export const defaultTheme = {
     // MuiFormHelperText: {
     //   styleOverrides: {
     //     root: {
-    //       color: "#b05633",
     //       marginTop: 3,
     //     },
     //   },
@@ -300,49 +259,48 @@ export const defaultTheme = {
 
         outlinedPrimary: {
           "&:hover": {
-            boxShadow: "0px 0px 10px 0px #1642a885",
+            boxShadow: `0px 0px 10px 0px ${palette.brand.blueGlow}`,
           },
         },
         outlinedSecondary: {
-          border: "1px solid rgba(84, 220, 21, 0.842)",
+          border: `1px solid ${palette.brand.kellyBorder}`,
           "&:hover": {
-            background: "rgba(151, 152, 152, 0.08)",
-            boxShadow: "0px 0px 10px 0px rgb(79, 216, 16)",
+            background: palette.brand.hoverTint,
+            boxShadow: `0px 0px 10px 0px ${palette.brand.kellyGlow}`,
           },
         },
         containedPrimary: {
           "&:hover": {
-            boxShadow: "0px 0px 10px 0px #1641a8",
-            backgroundColor: "#06234e",
+            boxShadow: `0px 0px 10px 0px ${palette.brand.blueGlowStrong}`,
+            backgroundColor: palette.brand.navyHover,
           },
         },
         containedSecondary: {
-          color: "#fff",
+          color: palette.text.onSecondary,
           "&:hover": {
-            boxShadow: "0px 0px 10px 0px rgb(79, 216, 16)",
-            backgroundColor: "#4CBB17",
+            boxShadow: `0px 0px 10px 0px ${palette.brand.kellyGlow}`,
+            backgroundColor: palette.secondary.main,
           },
         },
         alternativeSignIn: {
-          border: "1px solid hsl(0, 0%, 90%)",
-          boxShadow: "inset 2px 4px 12px rgba(0, 0, 0, 0.25)",
+          border: `1px solid ${palette.borders.input}`,
+          boxShadow: `inset 2px 4px 12px ${alpha(palette.common.black, 0.25)}`,
           // "&:hover": {
-          //   boxShadow: "rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset",
           // },
         },
         pillShapeActive: {
-          color: "#fff !important",
-          backgroundColor: "#4CBB17",
-          border: "1px solid #4CBB17",
+          color: `${palette.text.onSecondary} !important`,
+          backgroundColor: palette.secondary.main,
+          border: `1px solid ${palette.secondary.main}`,
           borderRadius: "50px",
           "&:hover": {
-            backgroundColor: "#4bbb176e",
-            border: "1px solid #4bbb178e",
+            backgroundColor: palette.brand.kellyTint,
+            border: `1px solid ${palette.brand.kellyTintBorder}`,
           },
         },
         pillShapeInactive: {
-          color: "#666666 !important",
-          backgroundColor: "#fff",
+          color: `${palette.text.grey} !important`,
+          backgroundColor: palette.background.paper,
           border: "1px solid transparent",
           borderRadius: "50px",
         },
@@ -395,8 +353,8 @@ export const defaultTheme = {
           },
         },
         minimal: {
-          backgroundColor: "#f7f7f8",
-          border: "1px solid #d7d8e0",
+          backgroundColor: palette.background.control,
+          border: `1px solid ${palette.borders.card}`,
           borderRadius: "20px",
           padding: "8px 16px",
           fontSize: "14px",
@@ -406,16 +364,16 @@ export const defaultTheme = {
           display: "flex",
           alignItems: "center",
           "&:hover": {
-            background: "rgba(151, 152, 152, 0.08)",
-            boxShadow: "0px 0px 10px 0px rgb(79, 216, 16)",
-            backgroundColor: "#4CBB17",
-            color: "#fff",
+            background: palette.brand.hoverTint,
+            boxShadow: `0px 0px 10px 0px ${palette.brand.kellyGlow}`,
+            backgroundColor: palette.secondary.main,
+            color: palette.text.onSecondary,
             transition: "all .3s ease-in-out",
           },
         },
         minimalSmall: {
-          backgroundColor: "#f7f7f8",
-          border: "1px solid #d7d8e0",
+          backgroundColor: palette.background.control,
+          border: `1px solid ${palette.borders.card}`,
           borderRadius: "20px",
           padding: "8px",
           fontSize: "12px !important",
@@ -425,10 +383,10 @@ export const defaultTheme = {
           display: "flex",
           alignItems: "center",
           "&:hover": {
-            background: "rgba(151, 152, 152, 0.08)",
-            boxShadow: "0px 0px 10px 0px rgb(79, 216, 16)",
-            backgroundColor: "#4CBB17",
-            color: "#fff",
+            background: palette.brand.hoverTint,
+            boxShadow: `0px 0px 10px 0px ${palette.brand.kellyGlow}`,
+            backgroundColor: palette.secondary.main,
+            color: palette.text.onSecondary,
             transition: "all .3s ease-in-out",
           },
         },
@@ -438,17 +396,17 @@ export const defaultTheme = {
           fontSize: "14px",
           lineHeight: "14px",
           fontWeight: "500",
-          backgroundColor: "#f7f7f8",
-          border: "1px solid #d7d8e0",
+          backgroundColor: palette.background.control,
+          border: `1px solid ${palette.borders.card}`,
           minHeight: "45px !important",
           minWidth: "45px !important",
           maxHeight: "45px !important",
           maxWidth: "45px !important",
           "&:hover": {
-            background: "rgba(151, 152, 152, 0.08)",
-            boxShadow: "0px 0px 10px 0px rgb(79, 216, 16)",
-            backgroundColor: "#4CBB17",
-            color: "#fff",
+            background: palette.brand.hoverTint,
+            boxShadow: `0px 0px 10px 0px ${palette.brand.kellyGlow}`,
+            backgroundColor: palette.secondary.main,
+            color: palette.text.onSecondary,
             transition: "all .3s ease-in-out",
           },
         },
@@ -457,7 +415,6 @@ export const defaultTheme = {
     MuiModal: {
       styleOverrides: {
         root: {
-          // background: "linear-gradient(153deg, rgba(9,31,64,0.6487119437939111) 51%, rgba(0,154,78,0.6510538641686183) 98%)",
         },
       },
     },
@@ -474,7 +431,7 @@ export const defaultTheme = {
     MuiInputLabel: {
       styleOverrides: {
         root: {
-          color: "#000",
+          color: palette.text.label,
           marginTop: "0px",
           fontSize: "16px",
         },
@@ -514,7 +471,7 @@ export const defaultTheme = {
       styleOverrides: {
         body: {
           "& input::placeholder, & textarea::placeholder, & select::placeholder": {
-            color: "#8c8ea4 !important",
+            color: `${palette.text.placeholder} !important`,
             opacity: "1 !important",
             fontSize: "14px !important",
             fontFamily: "Work Sans !important",
@@ -530,7 +487,7 @@ export const defaultTheme = {
       styleOverrides: {
         root: {
           fontSize: "14px",
-          color: "#000",
+          color: palette.text.label,
         },
       },
     },
@@ -568,7 +525,7 @@ export const defaultTheme = {
     MuiInputAdornment: {
       styleOverrides: {
         root: {
-          color: "#4CBB17", // Change the color of the icon
+          color: palette.secondary.main, // Change the color of the icon
           "& .MuiSvgIcon-root": {
             fontSize: "1.5rem", // Adjust the size of the icon
           },
@@ -594,12 +551,12 @@ export const defaultTheme = {
         {
           props: { variant: "circle" },
           style: {
-            backgroundColor: "#efefef",
+            backgroundColor: palette.background.controlAlt,
             borderRadius: "50%",
             "&:hover": {
-              backgroundColor: "#4CBB17",
+              backgroundColor: palette.secondary.main,
               "& svg": {
-                color: "#fff",
+                color: palette.text.onSecondary,
               },
             },
             transition: "all .3s ease-in-out",
@@ -612,7 +569,6 @@ export const defaultTheme = {
             cursor: "pointer",
             transform: "scale(1.1)",
             // "& svg": {
-            //   filter: "drop-shadow(0px 0px 10px #00ff2fce)",
             //   transition: "all .3s ease-In-Out",
             // },
           },
@@ -672,30 +628,26 @@ export const defaultTheme = {
       ],
       styleOverrides: {
         root: {
-          color: "#4CBB17",
+          color: palette.secondary.main,
           textDecoration: "none",
           fontFamily: "Work Sans",
           lineHeight: "22px",
           fontSize: "22px",
           // "&.normal-shadow": {
           //   ":hover": {
-          //     // filter: "drop-shadow(0px 0px 10px #fff)",
           //     "& svg": {
-          //       // filter: "drop-shadow(0px 0px 10px #fff)",
           //     },
           //   },
           // },
           ":hover": {
             cursor: "pointer",
-            color: "#00ff2fce",
+            color: palette.brand.linkHover,
             // "& svg": {
-            //   // filter: "drop-shadow(0px 0px 10px #00ff2fce)",
             // },
           },
           transition: "all .3s ease-in-out",
           // "@media (min-width: 1200px)": {
           //   fontSize: "18px",
-          //   // color: "#ffffff",
           // },
         },
       },
@@ -713,7 +665,7 @@ export const defaultTheme = {
               left: 0,
               width: "100%",
               height: "100%",
-              background: "radial-gradient(circle, #d9d9d953 0%, #393744 75%, #1A1827 89%, #110F1F 94%, #040112 100%)",
+              background: palette.gradients.eventsCardMain,
               opacity: 0.5,
             },
             "@media (min-width: 700px)": {
@@ -742,7 +694,7 @@ export const defaultTheme = {
               left: 0,
               width: "100%",
               height: "100%",
-              background: "radial-gradient(circle, #d9d9d932 0%, #393744 75%, #1A1827 89%, #110F1F 94%, #040112 100%)",
+              background: palette.gradients.eventsCardSecondary,
               opacity: 0.5,
             },
             "@media (min-width: 600px)": {
@@ -787,7 +739,7 @@ export const defaultTheme = {
       ],
       styleOverrides: {
         root: {
-          boxShadow: "0px 0px 5px 0px #626262ab",
+          boxShadow: `0px 0px 5px 0px ${palette.brand.cardShadow}`,
           backgroundPosition: "center",
           backgroundSize: "cover",
           backgroundRepeat: "no-repeat",
@@ -822,7 +774,7 @@ export const defaultTheme = {
       styleOverrides: {
         root: {
           // borderRadius: "12px",
-          border: "1px solid #c3c1c1a0",
+          border: `1px solid ${palette.borders.primary}`,
           "&:before": {
             display: "none",
           },
@@ -841,4 +793,4 @@ export const defaultTheme = {
       },
     },
   },
-};
+});
