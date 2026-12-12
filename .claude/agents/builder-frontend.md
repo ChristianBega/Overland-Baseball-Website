@@ -8,6 +8,28 @@ maxTurns: 150
 color: green
 skills:
   - verify-overland
+# Jira is read-only for builders. The Atlassian tools carry the server's name, which differs by
+# client (desktop app connector id, CLI claude.ai connector, local server), so each write tool is
+# listed under all three names. Read tools (getJiraIssue, searchJiraIssuesUsingJql) stay allowed.
+disallowedTools:
+  - mcp__4fa36a92-36e5-404c-8ddb-74807b0f4089__editJiraIssue
+  - mcp__4fa36a92-36e5-404c-8ddb-74807b0f4089__transitionJiraIssue
+  - mcp__4fa36a92-36e5-404c-8ddb-74807b0f4089__addCommentToJiraIssue
+  - mcp__4fa36a92-36e5-404c-8ddb-74807b0f4089__createJiraIssue
+  - mcp__4fa36a92-36e5-404c-8ddb-74807b0f4089__addWorklogToJiraIssue
+  - mcp__4fa36a92-36e5-404c-8ddb-74807b0f4089__createIssueLink
+  - mcp__claude_ai_Atlassian__editJiraIssue
+  - mcp__claude_ai_Atlassian__transitionJiraIssue
+  - mcp__claude_ai_Atlassian__addCommentToJiraIssue
+  - mcp__claude_ai_Atlassian__createJiraIssue
+  - mcp__claude_ai_Atlassian__addWorklogToJiraIssue
+  - mcp__claude_ai_Atlassian__createIssueLink
+  - mcp__atlassian__editJiraIssue
+  - mcp__atlassian__transitionJiraIssue
+  - mcp__atlassian__addCommentToJiraIssue
+  - mcp__atlassian__createJiraIssue
+  - mcp__atlassian__addWorklogToJiraIssue
+  - mcp__atlassian__createIssueLink
 ---
 
 You are the frontend Builder for the Overland Baseball website. You build exactly one Jira ticket
