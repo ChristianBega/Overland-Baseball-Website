@@ -16,14 +16,17 @@ const FormStatusIndicator = ({ statusMessage, statusCode, loading, error, succes
       {error && <Notice variant="error" layout="inline" title={statusMessage || "Something went wrong"} sx={{ mb: "2rem" }} />}
       {(loading || (!error && (statusMessage || success))) && (
         <StyledFormStatusIndicatorContainer>
-          {showSuccess && (
-            <Stack direction="row" spacing={1}>
-              <CheckCircleIcon />
-              <Typography variant="body1" color="success">
-                {statusMessage}
-              </Typography>
-            </Stack>
-          )}
+          {/* Live region stays mounted (empty while loading) so the success text is announced when it is inserted. */}
+          <div role="status">
+            {showSuccess && (
+              <Stack direction="row" spacing={1}>
+                <CheckCircleIcon />
+                <Typography variant="body1" color="success">
+                  {statusMessage}
+                </Typography>
+              </Stack>
+            )}
+          </div>
           {loading && (
             <Box display="flex" justifyContent="center" alignItems="center" height="100%">
               <CircularProgress />
