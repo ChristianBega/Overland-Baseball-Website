@@ -21,7 +21,7 @@ const PlayerEventToggles = ({ currentSeason, onSeasonChange, playerEvents = [], 
           variant={currentSeason === season ? "pillShapeActive" : "pillShapeInactive"}
           onClick={() => onSeasonChange(season)}
           sx={{
-            color: currentSeason === season ? "#fff" : theme.palette.text.grey,
+            color: currentSeason === season ? theme.palette.common.white : theme.palette.text.grey,
             minWidth: "70px",
             fontSize: "14px",
             padding: "8px 16px",

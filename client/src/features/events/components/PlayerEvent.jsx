@@ -59,7 +59,7 @@ const EventDetails = ({ data, currentSeason }) => {
     left: "50%",
     transform: "translateX(-45.5%)",
     zIndex: 1,
-    color: "#fff",
+    color: theme.palette.common.white,
     backgroundColor: `${theme.palette.primary.main}90`,
     padding: "1rem",
     borderRadius: "6px",
@@ -103,7 +103,7 @@ const SeasonToggleButtons = ({ playerEventType, currentSeason, handleChangeSeaso
               onClick={() => handleChangeSeason(season)}
               sx={{
                 textDecoration: "underline",
-                color: currentSeason === season ? "#fff" : theme.palette.text.grey,
+                color: currentSeason === season ? theme.palette.common.white : theme.palette.text.grey,
                 minWidth: "50px",
                 fontSize: "14px",
                 padding: "4px 12px",

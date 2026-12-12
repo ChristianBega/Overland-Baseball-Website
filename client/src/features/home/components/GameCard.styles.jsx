@@ -1,9 +1,9 @@
 import { Card, Typography, Stack, Box, Chip } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, alpha } from "@mui/material/styles";
 
 export const StyledGameCard = styled(Card)(({ theme, isPast }) => ({
   padding: "20px 16px",
-  border: "1px solid #e0e0e0",
+  border: `1px solid ${theme.palette.borders.light}`,
   minWidth: { xs: "300px", md: "400px" },
   height: { xs: "220px", md: "250px" },
   borderRadius: "20px",
@@ -12,13 +12,13 @@ export const StyledGameCard = styled(Card)(({ theme, isPast }) => ({
   gap: "1rem",
   cursor: "pointer",
   transition: "all 0.2s ease-in-out",
-  backgroundColor: isPast ? "rgba(0, 0, 0, 0.03)" : "transparent",
+  backgroundColor: isPast ? alpha(theme.palette.common.black, 0.03) : "transparent",
   // Past cards are muted with a grey text color, not opacity, which dropped text and the chip below 4.5:1.
   ...(isPast && { color: theme.palette.text.grey }),
 
   "&:hover": {
     transform: isPast ? "none" : "translateY(-2px)",
-    boxShadow: isPast ? "none" : "0 4px 16px rgba(0, 0, 0, 0.1)",
+    boxShadow: isPast ? "none" : `0 4px 16px ${alpha(theme.palette.common.black, 0.1)}`,
     cursor: isPast ? "not-allowed" : "pointer",
   },
 
@@ -118,11 +118,11 @@ export const StyledHiddenText = styled(Typography)(({ theme }) => ({
 
 export const StatusChip = styled(Chip)(({ theme, isHome }) => ({
   fontSize: "12px",
-  backgroundColor: isHome ? theme.palette.secondary.main : `#09255d`,
+  backgroundColor: isHome ? theme.palette.secondary.main : theme.palette.brand.navyAway,
   height: "20px",
   "& .MuiChip-label": {
     // White on kelly green is 2.49:1, so the green chip gets navy text.
-    color: isHome ? theme.palette.primary.main : "#fff",
+    color: isHome ? theme.palette.primary.main : theme.palette.text.onPrimary,
   },
   [theme.breakpoints.up("sm")]: {
     height: "30px",

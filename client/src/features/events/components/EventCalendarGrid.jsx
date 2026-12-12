@@ -41,9 +41,9 @@ const CalendarGrid = ({ currentDate, events = [], onEventClick, onPrevMonth, onN
             textAlign: "center",
             py: 2,
             color: theme.palette.primary.main,
-            backgroundColor: "#fff",
+            backgroundColor: theme.palette.common.white,
             // backgroundColor: theme.palette.primary.main,
-            border: "1px solid #f0f0f0ba",
+            border: `1px solid ${theme.palette.brand.calendarGridBorder}`,
             fontSize: "0.75rem",
             fontWeight: 500,
           }}
@@ -115,7 +115,7 @@ const CalendarGrid = ({ currentDate, events = [], onEventClick, onPrevMonth, onN
       container
       sx={{
         overflow: "hidden",
-        border: "1px solid #f0f0f0",
+        border: `1px solid ${theme.palette.borders.faint}`,
         borderRadius: "4px",
       }}
     >
