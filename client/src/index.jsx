@@ -6,8 +6,7 @@ import { AuthProvider } from "./features/auth/context/AuthContext";
 import { UserProvider } from "./features/auth/context/UserContext";
 
 import { ModalProvider } from "./features/ui";
-// import { ThemeToggleProvider } from "./setup/context/components/themeToggler.context";
-import { ThemeToggleProvider } from "./features/themeShowcase/context/ThemeToggler.context";
+import { ColorModeProvider } from "./features/theme";
 import { CalendarProvider } from "./features/events/index";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
@@ -16,13 +15,13 @@ root.render(
   <React.StrictMode>
     <AuthProvider>
       <UserProvider>
-        <ThemeToggleProvider>
+        <ColorModeProvider>
           <CalendarProvider>
             <ModalProvider>
               <App />
             </ModalProvider>
           </CalendarProvider>
-        </ThemeToggleProvider>
+        </ColorModeProvider>
       </UserProvider>
     </AuthProvider>
   </React.StrictMode>,

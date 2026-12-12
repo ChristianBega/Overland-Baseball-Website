@@ -25,7 +25,6 @@ const menuItems = [
   // { label: "Sign Up", url: "/authentication/sign-up", icon: <SignUpIcon /> },
   // { label: "Sign Out", url: "/", icon: <SignOutIcon /> },
   // { label: "Settings", url: "/settings", icon: <SettingsIcon /> },
-  // { label: "Theme Showcase", url: "/theme-showcase", icon: <SettingsIcon /> },
 ];
 
 const Account = () => {

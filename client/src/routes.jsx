@@ -34,10 +34,6 @@ const Error404Page = lazy(() => import("./features/error/pages/404Page"));
 const DocumentsPage = lazy(() => import("./features/documents/pages/DocumentsPage"));
 // const AdminDashboardPage = lazy(() => import("../../pages/adminDashboard"));
 const AdminDashboardPage = lazy(() => import("./features/admin/pages/AdminDashboard"));
-// const ThemeShowcase = lazy(() => import("./pages/themeShowcase/themeShowcase"));
-const ThemeShowcase = lazy(() =>
-  import("./features/themeShowcase").then((module) => ({ default: module.ThemeShowcase }))
-);
 
 //TODO : Loading component for suspended content, build custom overland loading screen component later
 
@@ -72,14 +68,6 @@ export default function AppRoutes() {
             }
           />
 
-          <Route
-            path="/theme-showcase"
-            element={
-              <RoleGuard allowedRoles={[ROLES.ADMIN, ROLES.COACH]}>
-                <ThemeShowcase />
-              </RoleGuard>
-            }
-          />
 
           {/* Team Member Routes (Admin, Coach, Player, Parent) */}
           <Route

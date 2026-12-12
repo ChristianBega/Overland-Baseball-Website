@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { Pagination, Box, Typography, Select, MenuItem, FormControl } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import styled from "@emotion/styled";
 
 const PaginationContainer = styled(Box, {
@@ -10,7 +11,7 @@ const PaginationContainer = styled(Box, {
   alignItems: "center",
   padding: "16px",
   background: theme.palette.gradients.primary,
-  color: "#fff",
+  color: theme.palette.text.onPrimary,
   borderRadius: "10px",
   marginTop: "32px",
   ...(isTransparent && {
@@ -23,35 +24,35 @@ const PaginationContainer = styled(Box, {
 
 const ItemsPerPage = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "isTransparent",
-})(({ isTransparent }) => ({
-  color: isTransparent ? "#000" : "#fff",
+})(({ theme, isTransparent }) => ({
+  color: isTransparent ? theme.palette.common.black : theme.palette.text.onPrimary,
   fontSize: "14px",
   marginRight: "8px",
 }));
 
 const StyledPagination = styled(Pagination, {
   shouldForwardProp: (prop) => prop !== "isTransparent",
-})(({ isTransparent }) => ({
+})(({ theme, isTransparent }) => ({
   "& .MuiPaginationItem-root": {
-    color: "#fff",
+    color: theme.palette.text.onPrimary,
     "&.Mui-selected": {
-      backgroundColor: "rgba(255, 255, 255, 0.2)",
+      backgroundColor: alpha(theme.palette.common.white, 0.2),
     },
     ...(isTransparent && {
       height: "36px",
       width: "36px",
       borderRadius: "50%",
       backgroundColor: "transparent",
-      color: "#000",
+      color: theme.palette.common.black,
       "&.Mui-selected": {
-        backgroundColor: "rgba(0, 0, 0, 0.1)",
+        backgroundColor: alpha(theme.palette.common.black, 0.1),
       },
     }),
   },
 }));
 
-const StyledSelect = styled(Select)({
-  color: "#fff",
+const StyledSelect = styled(Select)(({ theme }) => ({
+  color: theme.palette.text.onPrimary,
   minWidth: "80px",
   height: "36px",
   "& .MuiSelect-select": {
@@ -59,18 +60,18 @@ const StyledSelect = styled(Select)({
     paddingBottom: "6px",
   },
   "& .MuiOutlinedInput-notchedOutline": {
-    borderColor: "rgba(255, 255, 255, 0.5)",
+    borderColor: alpha(theme.palette.common.white, 0.5),
   },
   "&:hover .MuiOutlinedInput-notchedOutline": {
-    borderColor: "rgba(255, 255, 255, 0.8)",
+    borderColor: alpha(theme.palette.common.white, 0.8),
   },
   "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-    borderColor: "#fff",
+    borderColor: theme.palette.text.onPrimary,
   },
   "& .MuiSvgIcon-root": {
-    color: "#fff",
+    color: theme.palette.text.onPrimary,
   },
-});
+}));
 
 const PerPageContainer = styled(Box)({
   display: "flex",

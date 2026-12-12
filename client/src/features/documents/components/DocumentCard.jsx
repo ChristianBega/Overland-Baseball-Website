@@ -21,7 +21,7 @@ const StyledCard = styled(Card)(({ theme }) => ({
 
 const StyledLink = styled(Link)(({ theme }) => ({
   textDecoration: "none",
-  color: "#fff",
+  color: theme.palette.text.onPrimary,
 }));
 
 export default function DocumentCard({ ...props }, index) {

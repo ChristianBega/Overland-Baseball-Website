@@ -65,26 +65,45 @@ export const filterEventsForDate = (events, dateString) => {
 /**
  * Get event color based on eventType
  * @param {string} eventType - Event type from Firebase
+ * @param {Object} theme - MUI theme (reads theme.palette.events)
  * @returns {Object} Color object with text and background colors
  */
 
-export const getEventColor = (eventType) => {
+export const getEventColor = (eventType, theme) => {
+  const { events } = theme.palette;
   switch (eventType) {
     case "fundraiser":
-      return "#4CBB17";
-    // return "#34D399";
+      return events.fundraiser;
     case "featured":
-      return "#FBBF24";
+      return events.featured;
     case "regular":
-      return "#1555b4";
-    // return "#3B82F6";
+      return events.regular;
     case "player":
-      return "#EF4444";
+      return events.player;
     
     default:
-      return "#94A3B8";
+      return events.other;
   }
 };
+/** Text label for each event type, shown next to the pill color so the type does not rely on color alone (OV-145). */
+export const EVENT_TYPE_LABELS = {
+  fundraiser: "Fundraiser",
+  featured: "Featured",
+  regular: "Team event",
+  player: "Player event",
+  game: "Game",
+};
+
+/**
+ * Get the readable type label for an event.
+ * @param {Object} event - Event object (`gameType`, `opponent`)
+ * @returns {string} Label from EVENT_TYPE_LABELS, or "Event"
+ */
+export const getEventTypeLabel = (event) => {
+  if (event?.opponent) return EVENT_TYPE_LABELS.game;
+  return EVENT_TYPE_LABELS[event?.gameType?.toLowerCase()] || "Event";
+};
+
 /**
  * Check if a date is in the past
  * @param {number} year - The year
