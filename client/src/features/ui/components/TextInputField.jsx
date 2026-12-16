@@ -1,11 +1,12 @@
-import { InputLabel } from "@mui/material";
+import { InputLabel, useTheme } from "@mui/material";
 import React from "react";
-import { commonInputStyles, commonLabelStyles, mergeStyles } from "./shared.styles";
+import { getCommonInputStyles, getCommonLabelStyles, mergeStyles } from "./shared.styles";
 
 const TextInputField = ({ cssProps, ...props }) => {
-  const inputStyles = mergeStyles(commonInputStyles, {}, cssProps?.input);
+  const theme = useTheme();
+  const inputStyles = mergeStyles(getCommonInputStyles(theme), {}, cssProps?.input);
 
-  const labelStyles = mergeStyles(commonLabelStyles, {}, cssProps?.label);
+  const labelStyles = mergeStyles(getCommonLabelStyles(theme), {}, cssProps?.label);
 
   return (
     <>

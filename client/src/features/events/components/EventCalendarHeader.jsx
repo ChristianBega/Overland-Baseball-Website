@@ -25,8 +25,6 @@ const CalendarHeader = ({ currentDate, onPrevMonth, onNextMonth, onToday }) => {
         alignItems: "center",
         p: 2,
         // mb: 2,
-        // border: "2px solid #f0f0f0",
-        // boxShadow: "0px 0px 10px 0px rgba(0, 0, 0, 0.1)",
         borderRadius: "8px",
       }}
     >

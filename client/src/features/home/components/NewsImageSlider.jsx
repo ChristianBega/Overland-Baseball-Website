@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 // import { imageSliderData } from "../../../../../websiteData/home.data";
 
-import { Box } from "@mui/material";
+import { Box, useTheme } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 // Slider Images
 
 import bega from "../../../assets/imagesSlider/Bega1.webp";
@@ -38,6 +39,7 @@ const imageSliderData = [
 ];
 
 const NewsImageSlider = () => {
+  const theme = useTheme();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // Preload all images to prevent refetching during slider transitions
@@ -75,7 +77,7 @@ const NewsImageSlider = () => {
             height: "100%",
             objectFit: "cover",
             borderRadius: "20px",
-            boxShadow: "0px 0px 10px 0px rgba(0, 0, 0, 0.3)",
+            boxShadow: `0px 0px 10px 0px ${alpha(theme.palette.common.black, 0.3)}`,
           }}
           src={imageSliderData[currentIndex].imageUrl.original}
           alt={imageSliderData[currentIndex].description}

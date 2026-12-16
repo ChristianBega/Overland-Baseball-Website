@@ -7,8 +7,8 @@ export const StyledForm = styled(Box)(({ theme }) => ({
   margin: "auto",
   padding: "24px",
   borderRadius: "20px",
-  backgroundColor: "#f8f9fa",
-  border: "1px solid #ededf1",
+  backgroundColor: theme.palette.background.subtle,
+  border: `1px solid ${theme.palette.borders.section}`,
 
   // You can add theme-based variations
   [theme.breakpoints.down("md")]: {

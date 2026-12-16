@@ -1,11 +1,12 @@
-import { InputLabel } from "@mui/material";
+import { InputLabel, useTheme } from "@mui/material";
 import React from "react";
-import { commonInputStyles, commonLabelStyles, inputVariants, mergeStyles } from "./shared.styles";
+import { getCommonInputStyles, getCommonLabelStyles, getInputVariants, mergeStyles } from "./shared.styles";
 
 const DateTimeField = ({ cssProps, ...props }) => {
-  const dateTimeStyles = mergeStyles(commonInputStyles, inputVariants.datetime, cssProps?.input);
+  const theme = useTheme();
+  const dateTimeStyles = mergeStyles(getCommonInputStyles(theme), getInputVariants(theme).datetime, cssProps?.input);
 
-  const labelStyles = mergeStyles(commonLabelStyles, {}, cssProps?.label);
+  const labelStyles = mergeStyles(getCommonLabelStyles(theme), {}, cssProps?.label);
 
   return (
     <>

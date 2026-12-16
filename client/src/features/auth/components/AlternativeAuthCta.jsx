@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Stack, Typography } from "@mui/material";
+import { Alert, Box, Button, Stack, Typography, useTheme } from "@mui/material";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 // Icons
@@ -7,12 +7,14 @@ import GoogleIcon from "../../../assets/icons/google-logo.svg";
 // Utils
 import { signInWithGoogle } from "../utils/authUtils";
 
-const lineStyles = {
-  border: "1px solid hsl(0, 0%, 90%)",
+const getLineStyles = (theme) => ({
+  border: `1px solid ${theme.palette.borders.input}`,
   width: "30%",
-};
+});
 
 const AlternativeAuthCta = () => {
+  const theme = useTheme();
+  const lineStyles = getLineStyles(theme);
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState("");
 

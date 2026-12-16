@@ -50,7 +50,7 @@ const Calendar = ({ events = [] }) => {
       elevation={0}
       sx={{
         borderRadius: "8px",
-        bgcolor: "white",
+        bgcolor: "background.paper",
         mx: "auto",
         overflow: "hidden",
       }}

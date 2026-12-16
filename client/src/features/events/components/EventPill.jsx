@@ -1,6 +1,7 @@
 import React from "react";
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, alpha } from "@mui/material";
 import { getEventColor } from "./EventUtils";
+import { useTheme } from "@emotion/react";
 /**
  * EventPill displays a single event in a calendar day cell
  *
@@ -9,7 +10,8 @@ import { getEventColor } from "./EventUtils";
  * @param {Function} props.onClick - Optional click handler
  */
 const EventPill = ({ event, onClick }) => {
-  const colors = getEventColor(event?.gameType?.toLowerCase());
+  const theme = useTheme();
+  const colors = getEventColor(event?.gameType?.toLowerCase(), theme);
   const isGameEvent = event.opponent && (event.away || !event.away); // if there is an opponent and either away or home, it is a game event
   return (
     <Box
@@ -17,12 +19,12 @@ const EventPill = ({ event, onClick }) => {
         borderRadius: "50px",
         bgcolor: colors,
         border: `1px solid ${colors}`,
-        color: "#fff",
+        color: theme.palette.common.white,
         display: "flex",
         alignItems: "center",
         gap: 0.5,
         cursor: isGameEvent ? "not-allowed" : onClick ? "pointer" : "default",
-        boxShadow: "0 2px 4px rgba(0, 0, 0, 0.25)",
+        boxShadow: `0 2px 4px ${alpha(theme.palette.common.black, 0.25)}`,
       }}
       onClick={onClick && !isGameEvent ? () => onClick(event) : undefined}
     >

@@ -1,5 +1,5 @@
 import { Box, IconButton } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, alpha } from "@mui/material/styles";
 
 export const StyledSliderContainer = styled(Box)(({ theme }) => ({
   position: "relative",
@@ -52,9 +52,9 @@ export const StyledNavigationButton = styled(IconButton)(({ theme }) => ({
   position: "absolute",
   top: "50%",
   transform: "translateY(-50%)",
-  backgroundColor: "rgba(255, 255, 255, 0.95)",
+  backgroundColor: alpha(theme.palette.common.white, 0.95),
   backdropFilter: "blur(8px)",
-  boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
+  boxShadow: `0 4px 12px ${alpha(theme.palette.common.black, 0.15)}`,
   width: "48px",
   height: "48px",
   zIndex: 10,
@@ -62,9 +62,9 @@ export const StyledNavigationButton = styled(IconButton)(({ theme }) => ({
   border: `1px solid ${theme.palette.grey[200]}`,
 
   "&:hover": {
-    backgroundColor: "rgba(255, 255, 255, 1)",
+    backgroundColor: alpha(theme.palette.common.white, 1),
     transform: "translateY(-50%) scale(1.1)",
-    boxShadow: "0 6px 20px rgba(0, 0, 0, 0.25)",
+    boxShadow: `0 6px 20px ${alpha(theme.palette.common.black, 0.25)}`,
     borderColor: theme.palette.primary.light,
   },
   "&:disabled": {
@@ -72,7 +72,7 @@ export const StyledNavigationButton = styled(IconButton)(({ theme }) => ({
     cursor: "not-allowed",
     "&:hover": {
       transform: "translateY(-50%)",
-      backgroundColor: "rgba(255, 255, 255, 0.95)",
+      backgroundColor: alpha(theme.palette.common.white, 0.95),
     },
   },
   "& .MuiSvgIcon-root": {

@@ -19,10 +19,10 @@ const OtherMonthDay = ({ day }) => {
       sx={{
         height: 105,
         p: 1,
-        color: "#ccc",
-        bgcolor: "#f8f9fa",
+        color: "text.faint",
+        bgcolor: "background.subtle",
         borderRadius: 0,
-        border: "1px solid #f0f0f0",
+        border: `1px solid ${theme.palette.borders.faint}`,
         textAlign: "left",
         [theme.breakpoints.up("sm")]: {
           height: 115,
@@ -32,7 +32,7 @@ const OtherMonthDay = ({ day }) => {
         },
       }}
     >
-      <Typography variant="body2" sx={{ fontSize: "0.75rem", color: "#ccc" }}>
+      <Typography variant="body2" sx={{ fontSize: "0.75rem", color: "text.faint" }}>
         {day}
       </Typography>
     </Box>
@@ -63,14 +63,14 @@ const CurrentMonthDay = ({ day, month, year, events = [], onEventClick, isEventC
     height: 105,
     p: 0.5,
     position: "relative",
-    bgcolor: pastDate ? "#faf9f8" : "white",
-    border: today ? `2px solid #091f40a6` : "1px solid #f0f0f0",
+    bgcolor: pastDate ? "background.past" : "background.paper",
+    border: today ? `2px solid ${theme.palette.brand.navyToday}` : `1px solid ${theme.palette.borders.faint}`,
     borderRadius: 0,
     display: "flex",
     flexDirection: "column",
     overflow: "hidden",
     "&:hover": {
-      bgcolor: "#f8f9fa",
+      bgcolor: "background.subtle",
     },
 
     [theme.breakpoints.up("sm")]: {
@@ -84,7 +84,7 @@ const CurrentMonthDay = ({ day, month, year, events = [], onEventClick, isEventC
 
   const dayNumberStyles = {
     fontWeight: today ? 600 : 400,
-    color: today ? theme.palette.primary.main : pastDate ? "#adb5bd" : "#212529",
+    color: today ? theme.palette.primary.main : pastDate ? theme.palette.text.subtle : theme.palette.text.strong,
     mb: 1,
     fontSize: "0.85rem",
   };
@@ -109,7 +109,7 @@ const CurrentMonthDay = ({ day, month, year, events = [], onEventClick, isEventC
           onClick={isEventCalendarDown ? null : handleViewMoreEvents}
           variant="caption"
           sx={{
-            color: "#6c757d",
+            color: "text.muted",
             fontSize: { xs: "9px", sm: "10px", md: "12px" },
             mt: 0.5,
             cursor: "pointer",

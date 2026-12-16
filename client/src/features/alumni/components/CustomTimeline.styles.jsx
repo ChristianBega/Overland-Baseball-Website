@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, alpha } from "@mui/material/styles";
 import { motion } from "framer-motion";
 
 export const TimelineContainer = styled(Box)(({ theme }) => ({
@@ -39,6 +39,6 @@ export const YearHeader = styled(motion.div)(({ theme }) => ({
     borderRadius: "25px",
     fontSize: "24px",
     fontWeight: "700",
-    boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+    boxShadow: `0 4px 12px ${alpha(theme.palette.common.black, 0.15)}`,
   },
 }));

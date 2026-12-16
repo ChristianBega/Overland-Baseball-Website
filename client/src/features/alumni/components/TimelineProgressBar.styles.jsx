@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, alpha } from "@mui/material/styles";
 import { motion } from "framer-motion";
 
 export const ProgressBarContainer = styled(Box)(({ theme }) => ({
@@ -22,7 +22,7 @@ export const ProgressBarTrack = styled(Box)(({ theme }) => ({
   width: "100%",
   backgroundColor: theme.palette.grey[300],
   borderRadius: "6px",
-  boxShadow: "inset 0 2px 4px rgba(0,0,0,0.1)",
+  boxShadow: `inset 0 2px 4px ${alpha(theme.palette.common.black, 0.1)}`,
 }));
 
 export const ProgressBarFill = styled(motion.div)(({ theme, progress }) => ({
@@ -33,7 +33,7 @@ export const ProgressBarFill = styled(motion.div)(({ theme, progress }) => ({
   height: "100%",
   borderRadius: "6px",
   transformOrigin: "top",
-  boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
+  boxShadow: `0 2px 8px ${alpha(theme.palette.common.black, 0.15)}`,
   background: theme.palette.gradients.primaryToTop,
 
   ...(progress <= 0.99 && {
@@ -52,7 +52,7 @@ export const ProgressIndicator = styled(motion.div)(({ theme }) => ({
   borderRadius: "50%",
   backgroundColor: theme.palette.primary.main,
   border: `3px solid ${theme.palette.background.paper}`,
-  boxShadow: "0 4px 12px rgba(0,0,0,0.25)",
+  boxShadow: `0 4px 12px ${alpha(theme.palette.common.black, 0.25)}`,
   left: "50%",
   transform: "translateX(-50%)",
   zIndex: 2,

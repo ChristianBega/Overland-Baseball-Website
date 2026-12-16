@@ -1,37 +1,40 @@
+// MUI
+import { alpha } from "@mui/material/styles";
+
 // Common styles for all input fields
 // Todo: rename this to inputStyles so it's more clear what it's for
-export const commonInputStyles = {
+export const getCommonInputStyles = (theme) => ({
   width: "100%",
   padding: "8px 12px",
-  border: "1px solid #e0e0e0",
-  backgroundColor: "#ffffff",
-  color: "rgba(0, 0, 0, 0.87)",
+  border: `1px solid ${theme.palette.borders.light}`,
+  backgroundColor: theme.palette.common.white,
+  color: alpha(theme.palette.common.black, 0.87),
   fontSize: "14px",
   outline: "none",
   borderRadius: "8px",
   transition: "border-color 0.2s ease",
 
   "&:hover": {
-    borderColor: "#000000",
+    borderColor: theme.palette.common.black,
   },
   "&:focus": {
-    borderColor: "#1976d2",
+    borderColor: theme.palette.brand.focusBlue,
     borderWidth: "2px",
   },
   // why is placeholder styling not applying to the input field?
-};
+});
 
 // Common label styles
-export const commonLabelStyles = {
-  color: "rgba(0, 0, 0, 0.6)",
+export const getCommonLabelStyles = (theme) => ({
+  color: alpha(theme.palette.common.black, 0.6),
   fontSize: "14px",
   fontWeight: 400,
   lineHeight: 1.4375,
   marginBottom: "4px",
-};
+});
 
 // Specific input type variations
-export const inputVariants = {
+export const getInputVariants = (theme) => ({
   datetime: {
     "&::-webkit-calendar-picker-indicator": {
       opacity: 0.6,
@@ -89,7 +92,7 @@ export const inputVariants = {
     cursor: "pointer",
     "&::file-selector-button": {
       padding: "6px 12px",
-      border: "1px solid #e0e0e0",
+      border: `1px solid ${theme.palette.borders.light}`,
       borderRadius: "4px",
       backgroundColor: "transparent",
       marginRight: "8px",
@@ -97,7 +100,7 @@ export const inputVariants = {
     },
   },
   // Add more variants as needed
-};
+});
 
 // Helper function to merge styles
 export const mergeStyles = (baseStyles, variantStyles, customStyles) => ({

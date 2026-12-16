@@ -43,16 +43,16 @@ export const StyledEventCardImageContainer = styled(Box)(({ theme }) => ({
   },
 }));
 
-export const StyledEventCardImage = styled(Box)({
+export const StyledEventCardImage = styled(Box)(({ theme }) => ({
   display: "block",
   objectFit: "cover",
   objectPosition: "center",
   aspectRatio: "4 / 3",
   borderRadius: "20px",
-  border: "1px solid #d7d8e0",
+  border: `1px solid ${theme.palette.borders.card}`,
   width: "100%",
   height: "auto",
-});
+}));
 
 export const StyledEventCardBodyText = styled(Stack)(({ theme }) => ({
   gap: theme.spacing(2),

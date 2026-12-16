@@ -52,19 +52,19 @@ export const StyledListItem = styled(ListItem, { shouldForwardProp })(({ theme, 
 
   // if current url is the same as the url - aka active link
   ...(currentUrl === url && {
-    background: "linear-gradient(180deg, #5f5f5f1b 20%, #b3b3b311 40%)",
+    background: theme.palette.gradients.navItemActive,
     ...(navListType === "navigation-menu-footer" && {
       background: "transparent",
     }),
   }),
   // if current url is not the same as the url - aka inactive link
   ...(currentUrl !== url && {
-    color: "#f1f1f18e !important",
+    color: `${theme.palette.brand.navItemFaded} !important`,
     "& .inactive-link": {
-      color: "#9b9b9bb7 !important",
+      color: `${theme.palette.brand.navItemFadedHover} !important`,
 
       [theme.breakpoints.up("lg")]: {
-        color: "#ffffff !important",
+        color: `${theme.palette.text.onPrimary} !important`,
       },
       textDecoration: "none !important",
       "&:hover": {
@@ -75,7 +75,7 @@ export const StyledListItem = styled(ListItem, { shouldForwardProp })(({ theme, 
     // if navigation menu footer - aka the footer menu links
     ...(navListType === "navigation-menu-footer" && {
       "& .inactive-link": {
-        color: "#ffffff !important",
+        color: `${theme.palette.text.onPrimary} !important`,
         "&:hover": {
           transition: "all .3s ease-in-out",
           color: theme.palette.secondary.hover + " !important",

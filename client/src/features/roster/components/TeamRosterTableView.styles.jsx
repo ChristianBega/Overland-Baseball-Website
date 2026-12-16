@@ -4,7 +4,7 @@ import { StyledTableCell } from "../../ui/components/DataTable";
 
 // Main table wrapper with background and border
 export const StyledTableWrapper = styled(Box)(({ theme }) => ({
-  backgroundColor: "#f8f9fa",
+  backgroundColor: theme.palette.background.subtle,
   borderRadius: "12px",
   padding: "12px",
   [theme.breakpoints.up("md")]: {
@@ -49,9 +49,9 @@ export const StyledDataHeaderCell = styled(TableCell)(({ theme, minWidth, isEdit
 }));
 
 // Table row with background
-export const StyledTableRowWithBackground = styled("tr")({
-  backgroundColor: "#f8f9fa",
-});
+export const StyledTableRowWithBackground = styled("tr")(({ theme }) => ({
+  backgroundColor: theme.palette.background.subtle,
+}));
 
 // Avatar cell extending StyledTableCell to inherit index/length logic
 export const StyledAvatarCell = styled(StyledTableCell)(({ theme }) => ({

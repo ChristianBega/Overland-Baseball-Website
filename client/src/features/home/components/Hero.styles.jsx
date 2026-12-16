@@ -11,7 +11,7 @@ export const StyledSectionLayout = styled(SectionLayout, { shouldForwardProp: (p
   backgroundSize: "cover",
   backgroundPosition: "center center",
   textAlign: "center",
-  color: "#fff",
+  color: theme.palette.text.onPrimary,
   height: "100%",
   display: "flex",
   position: "relative",
@@ -36,7 +36,7 @@ export const StyledSectionLayout = styled(SectionLayout, { shouldForwardProp: (p
     left: 0,
     width: "100%",
     height: "100%",
-    background: `linear-gradient(135deg, rgba(9, 31, 64, 0.6) 0%, rgba(9, 31, 64, 0.6) 50%, rgba(9, 31, 64, 0.6) 100%)`,
+    background: theme.palette.gradients.heroOverlay,
   },
 }));
 
@@ -45,7 +45,7 @@ export const StyledHeroTypography = styled(Typography)(({ theme }) => ({
   fontFamily: "Varsity Regular",
   fontSize: "85px",
   lineHeight: "65px",
-  color: "#ffffff",
+  color: theme.palette.text.onPrimary,
   textTransform: "lowercase",
   width: "100%",
   marginBottom: "1rem",

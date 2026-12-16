@@ -1,4 +1,4 @@
-import { styled } from "@mui/material/styles";
+import { styled, alpha } from "@mui/material/styles";
 import { Card, CardContent, CardMedia, Typography, Box } from "@mui/material";
 export const StyledPlayerCard = styled(Card)(({ theme, isTablet }) => ({
   maxWidth: "400px",
@@ -11,7 +11,7 @@ export const StyledPlayerCard = styled(Card)(({ theme, isTablet }) => ({
   margin: "0 auto",
   padding: theme.spacing(2),
   borderRadius: "12px",
-  boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)",
+  boxShadow: `0px 4px 12px ${alpha(theme.palette.common.black, 0.1)}`,
   textAlign: "center",
   minHeight: isTablet ? 300 : 260,
   display: "flex",
@@ -24,7 +24,7 @@ export const StyledCardContent = styled(CardContent)({
     paddingBottom: 0,
   },
 });
-export const StyledImageContainer = styled(Box)({
+export const StyledImageContainer = styled(Box)(({ theme }) => ({
   position: "relative",
   "&:before": {
     content: '""',
@@ -33,17 +33,17 @@ export const StyledImageContainer = styled(Box)({
     left: 0,
     right: 0,
     bottom: 0,
-    background: "linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(36, 36, 36, 0.25) 100%)",
+    background: theme.palette.gradients.photoFade,
     borderRadius: "12px",
   },
-});
+}));
 export const StyledPlayerImage = styled(CardMedia)(({ theme }) => ({
   width: "100%",
   height: "250px",
   objectFit: "cover",
   backgroundPosition: "center",
   borderRadius: "12px",
-  boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.15)",
+  boxShadow: `0px 2px 8px ${alpha(theme.palette.common.black, 0.15)}`,
   [theme.breakpoints.up("lg")]: {
     height: "225px",
   },

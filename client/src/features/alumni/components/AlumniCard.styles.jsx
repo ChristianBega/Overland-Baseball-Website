@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, alpha } from "@mui/material/styles";
 
 export const StyledAlumniCard = styled(Box)(({ theme }) => ({
   maxWidth: "350px",
@@ -7,7 +7,7 @@ export const StyledAlumniCard = styled(Box)(({ theme }) => ({
   margin: "0 auto",
   padding: theme.spacing(2),
   borderRadius: "12px",
-  boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)",
+  boxShadow: `0px 4px 12px ${alpha(theme.palette.common.black, 0.1)}`,
   backgroundColor: theme.palette.background.paper,
   display: "flex",
   flexDirection: "row",

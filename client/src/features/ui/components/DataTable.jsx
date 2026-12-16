@@ -95,7 +95,7 @@ export const StyledTableHeader = styled(TableRow, {
 
 // Standard table row with alternating colors support
 export const StyledTableRow = styled("tr")(({ theme, isEven }) => ({
-  backgroundColor: isEven ? "white" : "#f5f5f5",
+  backgroundColor: isEven ? theme.palette.common.white : theme.palette.background.stripe,
 }));
 
 // Standard table cell with theme styling
@@ -107,7 +107,7 @@ export const StyledTableCell = styled("td", {
   borderBottom: `1px solid ${theme.palette.divider}`,
   verticalAlign: "middle",
   ...(index === length - 1 && {
-    borderBottom: "1px solid #F8F9FA !important",
+    borderBottom: `1px solid ${theme.palette.background.subtle} !important`,
     // backgroundColor: "red",
   }),
 }));

@@ -1,3 +1,5 @@
+// MUI components
+import { useTheme } from "@mui/material";
 import React from "react";
 import { StyledTableCell } from "../../ui/components/DataTable";
 import useMediaQueries from "../../../utils/helpers/useMediaQueries.utils";
@@ -5,6 +7,7 @@ import PlaceHolderImage from "../../../assets/rosterPlaceHolder.png";
 
 // Fixed section - Player name + image (key identifying data)
 const RosterTableItemFixed = ({ data, isCmsItem }) => {
+  const theme = useTheme();
   const { playerImage, name } = data || {};
 
   return (
@@ -21,7 +24,7 @@ const RosterTableItemFixed = ({ data, isCmsItem }) => {
               objectFit: "cover",
             }}
           />
-          <span style={{ fontSize: "14px", fontWeight: 500, color: "#1a2b4f" }}>{name}</span>
+          <span style={{ fontSize: "14px", fontWeight: 500, color: theme.palette.text.table }}>{name}</span>
         </div>
       </StyledTableCell>
     </>
@@ -30,28 +33,29 @@ const RosterTableItemFixed = ({ data, isCmsItem }) => {
 
 // Scrollable section - All player stats + actions
 const RosterTableItemScrollable = ({ data, isCmsItem }) => {
+  const theme = useTheme();
   const { isMd } = useMediaQueries();
   const { position, height, weight, handed, number, year, yearAbbr } = data || {};
 
   return (
     <>
       <StyledTableCell style={{ minWidth: "80px" }}>
-        <span style={{ fontSize: "14px", color: "#1a2b4f" }}>{position}</span>
+        <span style={{ fontSize: "14px", color: theme.palette.text.table }}>{position}</span>
       </StyledTableCell>
       <StyledTableCell style={{ minWidth: "100px" }}>
-        <span style={{ fontSize: "14px", color: "#1a2b4f" }}>{handed}</span>
+        <span style={{ fontSize: "14px", color: theme.palette.text.table }}>{handed}</span>
       </StyledTableCell>
       <StyledTableCell style={{ minWidth: "80px" }}>
-        <span style={{ fontSize: "14px", color: "#1a2b4f" }}>{number}</span>
+        <span style={{ fontSize: "14px", color: theme.palette.text.table }}>{number}</span>
       </StyledTableCell>
       <StyledTableCell style={{ minWidth: "80px" }}>
-        <span style={{ fontSize: "14px", color: "#1a2b4f" }}>{isMd ? year : yearAbbr}</span>
+        <span style={{ fontSize: "14px", color: theme.palette.text.table }}>{isMd ? year : yearAbbr}</span>
       </StyledTableCell>
       <StyledTableCell style={{ minWidth: "80px" }}>
-        <span style={{ fontSize: "14px", color: "#1a2b4f" }}>{height}</span>
+        <span style={{ fontSize: "14px", color: theme.palette.text.table }}>{height}</span>
       </StyledTableCell>
       <StyledTableCell style={{ minWidth: "90px" }}>
-        <span style={{ fontSize: "14px", color: "#1a2b4f" }}>{weight}</span>
+        <span style={{ fontSize: "14px", color: theme.palette.text.table }}>{weight}</span>
       </StyledTableCell>
     </>
   );

@@ -1,5 +1,5 @@
 import React from "react";
-import { Card, CardMedia, CardContent, Typography, Button } from "@mui/material";
+import { Card, CardMedia, CardContent, Typography, Button, alpha } from "@mui/material";
 import TextTruncate from "../../ui/components/TextTruncate";
 import { EventCardCtas } from "../../ui/components/EventCtas";
 import ButtonBlock from "../../ui/components/ButtonBlock";
@@ -20,7 +20,7 @@ const PlayerEventCard = ({ playerEvent, currentSeason, onRegister }) => {
         display: "flex",
         borderRadius: "12px",
         overflow: "hidden",
-        boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)",
+        boxShadow: (theme) => `0px 4px 12px ${alpha(theme.palette.common.black, 0.1)}`,
       }}
     >
       <CardMedia

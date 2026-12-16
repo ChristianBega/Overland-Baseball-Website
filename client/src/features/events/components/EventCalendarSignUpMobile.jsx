@@ -14,7 +14,7 @@ const EventList = ({ events, handleSelectMobileEvent }) => {
         return (
           <ListItemButton
             sx={{
-              border: "1px solid #e0e0e0",
+              border: (theme) => `1px solid ${theme.palette.borders.light}`,
               mb: ".5rem",
               cursor: isGameEvent ? "not-allowed" : "pointer",
             }}

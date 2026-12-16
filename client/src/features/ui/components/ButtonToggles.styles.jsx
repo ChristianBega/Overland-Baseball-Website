@@ -3,14 +3,14 @@ import { Button } from "@mui/material";
 import ButtonBlock from "./ButtonBlock";
 
 // Container for toggle buttons
-export const StyledButtonTogglesContainer = styled(ButtonBlock)({
+export const StyledButtonTogglesContainer = styled(ButtonBlock)(({ theme }) => ({
   gap: 0,
-  border: "1px solid #e0e0e0",
+  border: `1px solid ${theme.palette.borders.light}`,
   borderRadius: "12px",
   overflow: "hidden",
   minHeight: "41px",
   width: "112px",
-});
+}));
 
 // Individual toggle button
 export const StyledToggleButton = styled(Button)(({ isActive }) => ({
