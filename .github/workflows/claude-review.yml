@@ -117,7 +117,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # PRs and pushes by the Overland Bot App are a bot actor; the action rejects bots by default
-          allowed_bots: overland-bot
+          allowed_bots: overland-bot,crokpot-bot
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
