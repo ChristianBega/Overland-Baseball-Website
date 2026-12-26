@@ -23,7 +23,7 @@ const EventCardNew = ({ event, onCardClick }) => {
         <StyledEventCardImage
           component="img"
           src={eventImage?.url}
-          alt={eventImage?.alternativeText || ""}
+          alt={eventImage?.alternativeText?.trim() ? eventImage.alternativeText : title}
           width={380}
           height={285}
           loading="lazy"
