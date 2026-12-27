@@ -133,9 +133,10 @@ export const PastStatusChip = styled(Chip)(({ theme }) => ({
   fontSize: "12px",
   height: "20px",
   fontWeight: 600,
-  backgroundColor: theme.palette.error.main,
+  // White on error.dark (#c62828) is 5.62:1; pinned so the chip stays above 4.5:1.
+  backgroundColor: theme.palette.error.dark,
   "& .MuiChip-label": {
-    color: theme.palette.error.contrastText,
+    color: theme.palette.common.white,
     paddingLeft: theme.spacing(1),
     paddingRight: theme.spacing(1),
   },
