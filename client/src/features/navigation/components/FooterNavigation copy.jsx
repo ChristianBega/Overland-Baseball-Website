@@ -26,10 +26,10 @@ import useMediaQueries from "../../../utils/helpers/useMediaQueries.utils";
 import { useTheme } from "@emotion/react";
 import { Link } from "react-router-dom";
 
-// Plain div, not MUI BottomNavigation: BottomNavigation clones its children with
+// Plain footer, not MUI BottomNavigation: BottomNavigation clones its children with
 // showLabel/selected/value/onChange, which leaked to the DOM through the Grid (OV-105).
 // display/justifyContent reproduce BottomNavigation's own root layout.
-const StyledFooterContainer = styled("div", {
+const StyledFooterContainer = styled("footer", {
   shouldForwardProp: (prop) => prop !== "currentTheme",
 })(({ theme, currentTheme }) => ({
   display: "flex",
