@@ -1,6 +1,8 @@
-import { Alert, Box, Button, Stack, Typography } from "@mui/material";
+import { Box, Button, Stack, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+// Components
+import { Notice } from "../../ui";
 // Icons
 import GoogleIcon from "../../../assets/icons/google-logo.svg";
 // import FacebookIcon from "../../../assets/icons/facebook-logo.svg";
@@ -63,9 +65,7 @@ const AlternativeAuthCta = () => {
 
       {/* Error Message Display */}
       {errorMessage && (
-        <Alert severity="error" sx={{ mt: 2 }}>
-          {errorMessage}
-        </Alert>
+        <Notice variant="error" layout="inline" title={errorMessage} sx={{ mt: 2 }} />
       )}
 
       <Stack direction="row" spacing={2} alignItems="center" justifyContent="center" mt={2}>

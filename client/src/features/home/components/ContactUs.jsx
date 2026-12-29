@@ -1,14 +1,19 @@
 import React, { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 // Mui
 import { Grid, Typography, Button, Alert, Box, TextField } from "@mui/material";
+// Icons
+import { LockOutlined } from "@mui/icons-material";
 // Components
 import SectionLayout from "../../ui/components/SectionLayout";
-import { FormStatusIndicator } from "../../ui";
+import { FormStatusIndicator, Notice } from "../../ui";
 import SectionHeader from "../../ui/components/SectionHeader";
 import TextBlock from "../../ui/components/TextBlock";
 import SocialIcons from "../../ui/components/SocialIcons";
 import { StyledForm } from "../../ui/components/StyledForm";
+// Styles
+import { StyledFieldsGrid } from "./ContactUs.styles";
 // Config
 import contactUsConfig from "../data/contactUs.config.json";
 // Hooks
@@ -18,8 +23,12 @@ import useMediaQueries from "../../../utils/helpers/useMediaQueries.utils";
 import { useTheme } from "@emotion/react";
 import { processFormRules } from "../../../utils/helpers/processFormRules";
 
+// Logged-out messages from useAuthenticatedForm and useFormSubmission. The notice above the fields replaces them.
+const LOGGED_OUT_ERRORS = ["You must be logged in to use this form.", "You must be logged in to submit this form."];
+
 export default function ContactUs() {
   const theme = useTheme();
+  const navigate = useNavigate();
   const { isLg, isFormHeaderAndDown, isMd } = useMediaQueries();
 
   const {
@@ -42,14 +51,28 @@ export default function ContactUs() {
   const emailValue = watch("email");
 
   // Use form submission hook with all features
-  const { handleSubmit, canSubmitForm, isLoading, error, response, showSuccessMessage, remainingAttempts, formattedTimeUntilReset, clearAllStatus } =
-    useFormSubmission({
-      apiBaseUrl: import.meta.env.REACT_APP_AWS_API_BASE_URL,
-      requireAuth: true, // Contact form requires authentication
-      rateLimitIdentifier: emailValue, // Track by email
-      maxAttempts: 3,
-      successDisplayDuration: 4000, // Show success for 4 seconds
-    });
+  const {
+    handleSubmit,
+    canSubmitForm,
+    isLoading,
+    error,
+    response,
+    showSuccessMessage,
+    remainingAttempts,
+    formattedTimeUntilReset,
+    clearAllStatus,
+    isAuthenticated,
+    authLoading,
+  } = useFormSubmission({
+    apiBaseUrl: import.meta.env.REACT_APP_AWS_API_BASE_URL,
+    requireAuth: true, // Contact form requires authentication
+    rateLimitIdentifier: emailValue, // Track by email
+    maxAttempts: 3,
+    successDisplayDuration: 4000, // Show success for 4 seconds
+  });
+
+  const isLoggedOut = !authLoading && !isAuthenticated;
+  const statusError = LOGGED_OUT_ERRORS.includes(error) ? null : error;
 
   /**
    * Handle form submission
@@ -111,8 +134,21 @@ export default function ContactUs() {
           {/* Right Column - Form */}
           <Grid item xs={12} md={6}>
             <StyledForm component="form" onSubmit={handleFormSubmit(onSubmit)}>
+              {/* Logged-out Notice */}
+              {isLoggedOut && (
+                <Notice
+                  variant="info"
+                  layout="inline"
+                  icon={<LockOutlined />}
+                  title="Log in to send a message"
+                  message="This form is only available to logged-in users."
+                  action={{ label: "Log in", onClick: () => navigate("/authentication/sign-in") }}
+                  sx={{ mb: 2 }}
+                />
+              )}
+
               {/* Form Fields */}
-              <Grid container spacing={2} mb={2}>
+              <StyledFieldsGrid container spacing={2} mb={2} isLoggedOut={isLoggedOut}>
                 {contactUsConfig.map(({ name, label, placeholder, type, rules }, index) => (
                   <Grid key={index + name} item xs={12}>
                     <Controller
@@ -132,13 +168,13 @@ export default function ContactUs() {
                           value={field.value || ""}
                           error={!!error}
                           helperText={error?.message}
-                          disabled={isLoading}
+                          disabled={isLoading || isLoggedOut}
                         />
                       )}
                     />
                   </Grid>
                 ))}
-              </Grid>
+              </StyledFieldsGrid>
 
               {/* Rate Limit Warning */}
               {canSubmitForm && remainingAttempts < 3 && (
@@ -152,13 +188,13 @@ export default function ContactUs() {
               )}
 
               {/* Status Messages */}
-              {(isLoading || error || showSuccessMessage) && (
+              {(isLoading || statusError || showSuccessMessage) && (
                 <Box mb={2}>
                   <FormStatusIndicator
-                    statusMessage={showSuccessMessage ? response?.data?.message || "Email sent successfully!" : error}
+                    statusMessage={showSuccessMessage ? response?.data?.message || "Email sent successfully!" : statusError}
                     statusCode={response?.status}
                     loading={isLoading}
-                    error={!!error}
+                    error={!!statusError}
                   />
                 </Box>
               )}
