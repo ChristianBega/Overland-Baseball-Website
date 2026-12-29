@@ -3,7 +3,21 @@ import { Link as RouterLink, useNavigate } from "react-router-dom";
 // React Hook Form
 import { Controller, useForm } from "react-hook-form";
 // MUI
-import { Button, Typography, Link as MuiLink, Grid, TextField, Box, Alert, InputAdornment, IconButton } from "@mui/material";
+import {
+  Button,
+  Typography,
+  Link as MuiLink,
+  Grid,
+  TextField,
+  Box,
+  Alert,
+  InputAdornment,
+  IconButton,
+  Checkbox,
+  FormControl,
+  FormControlLabel,
+  FormHelperText,
+} from "@mui/material";
 // Components
 import AlternativeAuthCta from "./AlternativeAuthCta";
 import { FormStatusIndicator } from "../../ui";
@@ -38,6 +52,7 @@ const SignUpForm = () => {
       email: "",
       password: "",
       confirmPassword: "",
+      ageConfirmed: false,
     },
   });
 
@@ -66,12 +81,15 @@ const SignUpForm = () => {
 
     setIsLoading(true);
 
+    // The form only submits with the age box checked
+    const ageConfirmedAt = new Date().toISOString();
+
     try {
       // Create Firebase user
       const { user } = await createAuthUserWithEmailAndPassword(email, password);
 
       // Create user document in Firestore
-      await createUserDocumentFromAuth(user, { userName });
+      await createUserDocumentFromAuth(user, { userName, ageConfirmedAt });
 
       // Record attempt for rate limiting
       recordAttempt();
@@ -195,6 +213,32 @@ const SignUpForm = () => {
             />
           </Grid>
         ))}
+
+        {/* Age Confirmation */}
+        <Grid item xs={12}>
+          <Controller
+            name="ageConfirmed"
+            control={control}
+            rules={{ required: "You must be 13 or older to create an account" }}
+            render={({ field: { ref, value, ...field }, fieldState: { error } }) => (
+              <FormControl error={!!error} disabled={isLoading}>
+                <FormControlLabel
+                  label="I am 13 or older"
+                  control={
+                    <Checkbox
+                      {...field}
+                      id={field.name}
+                      checked={!!value}
+                      inputRef={ref}
+                      inputProps={{ "aria-invalid": !!error, "aria-describedby": error ? `${field.name}-error` : undefined }}
+                    />
+                  }
+                />
+                {error && <FormHelperText id={`${field.name}-error`}>{error.message}</FormHelperText>}
+              </FormControl>
+            )}
+          />
+        </Grid>
       </Grid>
 
       {/* Rate Limit Warning */}
@@ -221,6 +265,9 @@ const SignUpForm = () => {
       </Button>
 
       {/* Alternative Auth CTA */}
+      <Typography variant="body2" textAlign="center">
+        By continuing with Google, you confirm you are 13 or older.
+      </Typography>
       <AlternativeAuthCta />
 
       {/* Sign In Link */}
