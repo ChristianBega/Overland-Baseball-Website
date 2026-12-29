@@ -64,8 +64,8 @@ export const createUserDocumentFromAuth = async (userAuth, additionalInfo = {}) 
 
     if (!userSnapshot.exists()) {
       const { email, uid } = userAuth;
-      // ✅ SECURITY: Only accept userName from additionalInfo, NEVER accept role
-      const { userName } = additionalInfo;
+      // ✅ SECURITY: Only accept userName and ageConfirmedAt from additionalInfo, NEVER accept role
+      const { userName, ageConfirmedAt } = additionalInfo;
 
       const userData = {
         uid,
@@ -76,10 +76,18 @@ export const createUserDocumentFromAuth = async (userAuth, additionalInfo = {}) 
         lastLoginTimestamp: new Date().toISOString(),
         accountStatus: "active",
         profileComplete: false,
+        ...(ageConfirmedAt && { ageConfirmedAt }),
       };
 
       await setDoc(userDocRef, userData);
       return userData;
+    }
+
+    // The auth listener in UserContext can create the document before the sign-up form does
+    const { ageConfirmedAt } = additionalInfo;
+    if (ageConfirmedAt && !userSnapshot.data().ageConfirmedAt) {
+      await setDoc(userDocRef, { ageConfirmedAt }, { merge: true });
+      return { ...userSnapshot.data(), ageConfirmedAt };
     }
 
     return userSnapshot.data();

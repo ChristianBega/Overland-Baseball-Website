@@ -76,5 +76,13 @@
         "message": "Phone number must be 10-15 digits (numbers only)"
       }
     }
+  },
+  {
+    "name": "playerAge13Plus",
+    "label": "The player is 13 or older",
+    "type": "checkbox",
+    "rules": {
+      "required": "The player must be 13 or older to sign up"
+    }
   }
 ]

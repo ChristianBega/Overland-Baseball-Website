@@ -1,6 +1,18 @@
 import React, { useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
-import { Button, Box, Typography, Stack, Grid, TextField, Alert } from "@mui/material";
+import {
+  Button,
+  Box,
+  Typography,
+  Stack,
+  Grid,
+  TextField,
+  Alert,
+  Checkbox,
+  FormControl,
+  FormControlLabel,
+  FormHelperText,
+} from "@mui/material";
 import formConfig from "../data/eventSignUp.config.json";
 import { FormStatusIndicator, TextTruncate } from "../../../features/ui";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
@@ -31,6 +43,7 @@ const EventSignUpForm = ({ data, currentSeason, closeModal }) => {
       guardianName: "",
       guardianEmail: "",
       guardianPhone: "",
+      playerAge13Plus: false,
     },
   });
 
@@ -241,20 +254,39 @@ const EventSignUpForm = ({ data, currentSeason, closeModal }) => {
               name={name}
               control={control}
               rules={processFormRules(rules)}
-              render={({ field, fieldState: { error } }) => (
-                <TextField
-                  {...field}
-                  type={type}
-                  label={label}
-                  placeholder={placeholder}
-                  variant="outlined"
-                  fullWidth
-                  value={field.value || ""}
-                  error={!!error}
-                  helperText={error?.message}
-                  disabled={isLoading}
-                />
-              )}
+              render={({ field: { ref, value, ...field }, fieldState: { error } }) =>
+                type === "checkbox" ? (
+                  <FormControl error={!!error} disabled={isLoading}>
+                    <FormControlLabel
+                      label={label}
+                      control={
+                        <Checkbox
+                          {...field}
+                          id={name}
+                          checked={!!value}
+                          inputRef={ref}
+                          inputProps={{ "aria-invalid": !!error, "aria-describedby": error ? `${name}-error` : undefined }}
+                        />
+                      }
+                    />
+                    {error && <FormHelperText id={`${name}-error`}>{error.message}</FormHelperText>}
+                  </FormControl>
+                ) : (
+                  <TextField
+                    {...field}
+                    ref={ref}
+                    type={type}
+                    label={label}
+                    placeholder={placeholder}
+                    variant="outlined"
+                    fullWidth
+                    value={value || ""}
+                    error={!!error}
+                    helperText={error?.message}
+                    disabled={isLoading}
+                  />
+                )
+              }
             />
           </Grid>
         ))}
