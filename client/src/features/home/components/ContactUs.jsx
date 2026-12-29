@@ -111,7 +111,13 @@ export default function ContactUs() {
                 to="/sponsors"
                 sx={{
                   alignSelf: "flex-start",
-                  "&:focus-visible": { outline: `2px solid ${theme.palette.secondary.main}`, outlineOffset: "2px" },
+                  color: theme.palette.primary.main,
+                  fontSize: "14px",
+                  // The highlighted variant re-sets 16px at md+, so pin 14px there too.
+                  [theme.breakpoints.up("md")]: { fontSize: "14px" },
+                  letterSpacing: "normal",
+                  ":hover": { color: theme.palette.primary.light },
+                  "&:focus-visible": { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: "2px" },
                 }}
               >
                 Become a Sponsor
