@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { Link as RouterLink } from "react-router-dom";
 // Mui
-import { Grid, Typography, Button, Alert, Box, TextField } from "@mui/material";
+import { Grid, Typography, Button, Alert, Box, TextField, Link as MuiLink } from "@mui/material";
 // Components
 import SectionLayout from "../../ui/components/SectionLayout";
 import { FormStatusIndicator } from "../../ui";
@@ -104,6 +105,17 @@ export default function ContactUs() {
                 Whether you're a player interested in our baseball program, a parent or student looking to volunteer, or a business wanting to support
                 our student-athletes – we want to hear from you. Contact us today to learn how to become part of the Trailblazer family.
               </Typography>
+              <MuiLink
+                component={RouterLink}
+                to="/sponsors"
+                variant="body2"
+                color="secondary"
+                underline="hover"
+                aria-label="Become a Sponsor Link"
+                sx={{ display: "inline-block", mt: 1 }}
+              >
+                Become a Sponsor
+              </MuiLink>
               {isMd && <SocialIcons />}
             </TextBlock>
           </Grid>
